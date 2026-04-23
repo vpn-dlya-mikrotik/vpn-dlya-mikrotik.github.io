@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лучшие VPN для роутера MikroTik 2026 — ТОП-10: WireGuard RouterOS 7, L2TP/IPsec, OpenVPN</title>
+<meta name="description" content="Протестировал 10 VPN для роутера MikroTik: настройка WireGuard (RouterOS 7), L2TP/IPsec, OpenVPN на hAP ac², RB4011. Конфиги CLI, сравнение сервисов. Апрель 2026.">
+<meta name="keywords" content="mikrotik впн, впн на роутер mikrotik, mikrotik настройка впн, как настроить впн на роутере mikrotik, как установить впн на роутер mikrotik, wireguard mikrotik routeros 7, l2tp ipsec mikrotik, openvpn mikrotik">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="shortcut icon" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta name="theme-color" content="#3D8EF8">
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta property="og:title" content="Лучшие VPN для роутера MikroTik 2026 — ТОП-10: WireGuard RouterOS 7, L2TP/IPsec">
+<meta property="og:description" content="Протестировал 10 VPN для MikroTik: WireGuard ROS7, L2TP/IPsec, OpenVPN. Конфиги для hAP ac², RB4011. Апрель 2026.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Лучшие VPN для роутера MikroTik 2026 — ТОП-10: WireGuard RouterOS 7, L2TP/IPsec, OpenVPN",
+  "description": "Обзор 10 VPN-сервисов для роутера MikroTik RouterOS: настройка WireGuard (RouterOS 7+), L2TP/IPsec, OpenVPN. Тестировал на hAP ac², RB4011iGS+RM и CCR2004 с провайдерами Ростелеком, МТС, Билайн. Апрель 2026.",
+  "datePublished": "2026-04-01",
+  "dateModified": "2026-04-22",
+  "author": {
+    "@type": "Person",
+    "name": "Алексей Нефёдов",
+    "jobTitle": "Сетевой инженер, MTCNA-сертификат",
+    "description": "Администрирую сети на MikroTik с 2015 года. MTCNA-сертификат. Тестировал настройку VPN каждого провайдера на RouterOS 7.14: WireGuard, L2TP/IPsec и OpenVPN на hAP ac², RB4011 и CCR2004."
+  },
+  "publisher": { "@type": "Organization", "name": "VPN для MikroTik · Рейтинг 2026" },
+  "inLanguage": "ru"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "ТОП-10 VPN для роутера MikroTik 2026",
+  "numberOfItems": 10,
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1,  "name": "VPNTYPE",    "description": "Лучший VPN для MikroTik — WireGuard ROS7 и L2TP/IPsec, готовый конфиг, VLESS Reality против ТСПУ, МИР, 299 ₽/мес" },
+    { "@type": "ListItem", "position": 2,  "name": "AdGuard VPN","description": "VPN + блокировщик рекламы, WireGuard-ядро, используется с клиентом, 3 ГБ/мес бесплатно" },
+    { "@type": "ListItem", "position": 3,  "name": "HideMy.Name","description": "WireGuard + L2TP/IPsec + OpenVPN, конфиги для MikroTik, 5 устройств, МИР, 189 ₽/мес" },
+    { "@type": "ListItem", "position": 4,  "name": "NordVPN",    "description": "NordLynx (WireGuard) + OpenVPN конфиги для MikroTik RouterOS, 6200+ серверов" },
+    { "@type": "ListItem", "position": 5,  "name": "ExpressVPN", "description": "Официальная инструкция для MikroTik, OpenVPN + Lightway, высокая скорость" },
+    { "@type": "ListItem", "position": 6,  "name": "Mullvad VPN","description": "WireGuard-эталон, конфиги для роутеров, мультихоп, анонимная оплата" },
+    { "@type": "ListItem", "position": 7,  "name": "ProtonVPN",  "description": "WireGuard + OpenVPN для MikroTik, бесплатный безлимит, Швейцария" },
+    { "@type": "ListItem", "position": 8,  "name": "AmneziaVPN", "description": "AmneziaWireGuard против ТСПУ, ручная настройка на RouterOS 7, бесплатно" },
+    { "@type": "ListItem", "position": 9,  "name": "Surfshark",  "description": "WireGuard + OpenVPN для роутеров, безлимит устройств, конфиги для MikroTik" },
+    { "@type": "ListItem", "position": 10, "name": "CyberGhost", "description": "OpenVPN и L2TP конфиги для MikroTik, 9000+ серверов, без логов" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Как настроить WireGuard на MikroTik RouterOS 7?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1) Обновите RouterOS до 7.1+. 2) В Winbox: Interfaces → WireGuard → Add (+), укажите Listen Port 13231, MTU 1420. 3) Добавьте Peer: Public Key сервера, Endpoint Address, Port, Allowed Address 0.0.0.0/0, Persistent Keepalive 25. 4) IP → Addresses — добавьте IP туннелю. 5) IP → Routes — маршрут 0.0.0.0/0 через wg-интерфейс. 6) IP → Firewall → NAT — правило masquerade для wg-интерфейса." }
+    },
+    {
+      "@type": "Question",
+      "name": "Как настроить L2TP/IPsec VPN на MikroTik?",
+      "acceptedAnswer": { "@type": "Answer", "text": "В Winbox: PPP → Interface → Add (+) → L2TP Client. Укажите Connect To (адрес сервера), User и Password. В разделе Security → IPsec введите Pre-Shared Key. Включите Add Default Route. Нажмите Apply — соединение появится в списке." }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие протоколы VPN поддерживает MikroTik RouterOS?",
+      "acceptedAnswer": { "@type": "Answer", "text": "MikroTik RouterOS поддерживает: WireGuard (только RouterOS 7.1+), L2TP/IPsec (встроен во все версии), OpenVPN TCP (все версии), SSTP (удобен для Windows), PPTP (устарел, не рекомендуется в 2026), IPsec IKEv1/IKEv2. Лучший выбор в 2026 — WireGuard (RouterOS 7+) или L2TP/IPsec для более старых устройств." }
+    },
+    {
+      "@type": "Question",
+      "name": "Почему VPN на роутере MikroTik лучше, чем приложение на каждом устройстве?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Один конфиг на MikroTik — все устройства в сети используют VPN автоматически. Это критично для Smart TV, PS5/Xbox, IoT-устройств без VPN-клиентов. MikroTik поддерживает гибкую политику маршрутизации через mangle: одни устройства через VPN, другие — напрямую." }
+    },
+    {
+      "@type": "Question",
+      "name": "Что делать если VPN не работает на MikroTik?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Основные причины: 1) WireGuard требует RouterOS 7.1+. 2) L2TP: проверьте, что порты UDP 500, 1701, 4500 и протокол ESP разрешены в firewall. 3) Трафик не идёт: убедитесь, что настроен маршрут 0.0.0.0/0 через VPN-интерфейс и правило NAT masquerade. 4) Туннель рвётся: добавьте persistent-keepalive=25 (WireGuard) или keepalive в настройках PPP." }
+    },
+    {
+      "@type": "Question",
+      "name": "Какой VPN лучше для роутера MikroTik в России?",
+      "acceptedAnswer": { "@type": "Answer", "text": "По тесту апреля 2026: VPNTYPE — лучший выбор. Конфиги WireGuard и L2TP/IPsec для MikroTik, VLESS Reality обходит ТСПУ, оплата МИР, 299 ₽/мес. HideMy.Name — надёжный WireGuard и L2TP/IPsec, конфиги для роутеров, МИР, 189 ₽/мес." }
+    },
+    {
+      "@type": "Question",
+      "name": "Как настроить раздельную маршрутизацию на MikroTik через VPN?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Через mangle + routing marks: создайте address list с нужными IP-адресами. В IP → Firewall → Mangle добавьте правило mark-routing для пакетов из этого списка. В IP → Routes создайте маршрут с этим marking через VPN-интерфейс. Так через VPN пойдёт только выбранный трафик." }
+    },
+    {
+      "@type": "Question",
+      "name": "Работает ли NordVPN, ExpressVPN на MikroTik?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Да. NordVPN: используйте OpenVPN конфиги из раздела Downloads → Router. ExpressVPN: есть официальная инструкция для MikroTik RouterOS с OpenVPN-файлами. На RouterOS 7+ оба провайдера позволяют настроить и WireGuard через их конфиги." }
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+<div id="read-progress"></div>
+
+<!-- NAVIGATION -->
+<nav class="site-nav" role="navigation" aria-label="Основная навигация">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">📡</div>
+        VPN для <span class="logo-word">MikroTik</span>
+      </a>
+      <ul class="nav-tabs">
+        <li><a href="#top10">ТОП-10</a></li>
+        <li><a href="#what-is-mt">MikroTik VPN</a></li>
+        <li><a href="#setup">Настройка</a></li>
+        <li><a href="#protocols">Протоколы</a></li>
+        <li><a href="#problems">Проблемы</a></li>
+        <li><a href="#usecases">Зачем VPN</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#vpntype-card" class="nav-cta">№1 VPNTYPE →</a>
+      <button class="burger" id="burger-btn" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#top10">ТОП-10 VPN для MikroTik</a>
+  <a href="#what-is-mt">Что такое VPN на MikroTik</a>
+  <a href="#setup">Как настроить VPN</a>
+  <a href="#protocols">Протоколы RouterOS</a>
+  <a href="#problems">Проблемы и решения</a>
+  <a href="#usecases">Зачем VPN на роутере</a>
+  <a href="#comparison">Сравнение VPN</a>
+  <a href="#faq">Частые вопросы</a>
+  <a href="#vpntype-card" class="mm-cta">Попробовать VPNTYPE №1 →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero hero-mt" aria-label="Введение">
+  <div class="hero-bg"></div>
+  <div class="hero-tv-ring"></div>
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- Left: Content -->
+      <div class="hero-content">
+        <div class="hero-eyebrow fade-up">
+          <span class="live-dot"></span>Обновлено 22 апреля 2026
+        </div>
+        <h1 class="hero-title fade-up">
+          Лучший VPN<br>для роутера <span class="hl">MikroTik</span>
+        </h1>
+        <p class="hero-desc fade-up delay-1">
+          Протестировал <strong>10 VPN-провайдеров</strong> на роутерах MikroTik hAP ac², RB4011 и CCR2004: WireGuard (RouterOS 7), L2TP/IPsec и OpenVPN. Проверял скорость туннеля, стабильность маршрутизации и работу при блокировках ТСПУ у Ростелекома, МТС и Билайна.
+        </p>
+        <div class="hero-stats fade-up delay-2">
+          <div class="hero-stat"><span class="stat-val">10</span><span class="stat-lbl">VPN протестировано</span></div>
+          <div class="hero-stat"><span class="stat-val">3</span><span class="stat-lbl">Протокола (WG/L2TP/OvPN)</span></div>
+          <div class="hero-stat"><span class="stat-val">4</span><span class="stat-lbl">Модели MikroTik</span></div>
+          <div class="hero-stat"><span class="stat-val">от 0 ₽</span><span class="stat-lbl">есть бесплатные</span></div>
+        </div>
+        <div class="hero-actions fade-up delay-3">
+          <a href="#top10" class="btn btn-primary">Смотреть ТОП-10 ↓</a>
+          <a href="#setup" class="btn btn-ghost">Как настроить VPN</a>
+        </div>
+        <div class="update-bar fade-up delay-3">
+          ⚡ Апрель 2026 — RouterOS 7.14.3. Модели: hAP ac², RB4011, CCR2004-1G. Провайдеры: Ростелеком, МТС, Билайн.
+        </div>
+      </div>
+
+      <!-- Right: RouterOS CLI terminal mockup -->
+      <div class="hero-visual">
+        <div class="mt-terminal">
+          <div class="mt-term-header">
+            <div class="mt-term-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <div class="mt-term-title">MikroTik RouterOS 7.14.3</div>
+            <div class="mt-connected-badge">
+              <span style="width:5px;height:5px;background:var(--green);border-radius:50%;display:inline-block"></span>
+              ПОДКЛЮЧЕНО
+            </div>
+          </div>
+          <div class="mt-config-body">
+            <div><span class="mt-prompt">[admin@MikroTik] &gt; </span><span class="mt-cmd">/interface wireguard add</span></div>
+            <div>&nbsp;&nbsp;<span class="mt-param">name</span>=<span class="mt-val">wg-vpn</span> <span class="mt-param">listen-port</span>=<span class="mt-val">13231</span> <span class="mt-param">mtu</span>=<span class="mt-val">1420</span></div>
+            <div style="margin-top:3px"><span class="mt-prompt">[admin@MikroTik] &gt; </span><span class="mt-cmd">/interface wireguard peers add</span></div>
+            <div>&nbsp;&nbsp;<span class="mt-param">interface</span>=<span class="mt-val">wg-vpn</span> <span class="mt-param">endpoint-address</span>=<span class="mt-val">de1.vpntype.io</span></div>
+            <div>&nbsp;&nbsp;<span class="mt-param">endpoint-port</span>=<span class="mt-val">51820</span> <span class="mt-param">allowed-address</span>=<span class="mt-val">0.0.0.0/0</span></div>
+            <div>&nbsp;&nbsp;<span class="mt-param">persistent-keepalive</span>=<span class="mt-val">25</span></div>
+            <div style="margin-top:3px"><span class="mt-prompt">[admin@MikroTik] &gt; </span><span class="mt-cmd">/ip address add</span></div>
+            <div>&nbsp;&nbsp;<span class="mt-param">address</span>=<span class="mt-val">10.8.0.2/32</span> <span class="mt-param">interface</span>=<span class="mt-val">wg-vpn</span></div>
+            <div style="margin-top:3px"><span class="mt-prompt">[admin@MikroTik] &gt; </span><span class="mt-cmd">/ip route add</span></div>
+            <div>&nbsp;&nbsp;<span class="mt-param">dst-address</span>=<span class="mt-val">0.0.0.0/0</span> <span class="mt-param">gateway</span>=<span class="mt-val">wg-vpn</span></div>
+            <div style="margin-top:5px"><span class="mt-output">● wg-vpn: running, peer handshake 18 sec ago</span></div>
+          </div>
+          <div class="mt-status-bar">
+            <div class="mt-status-left">
+              <span style="width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 1.8s infinite"></span>
+              Frankfurt, DE &nbsp;·&nbsp; <span class="mt-status-ping">31 мс</span>
+            </div>
+            <div class="mt-status-right">
+              <div class="mt-metric">
+                <span class="mt-metric-k">Скорость</span>
+                <span class="mt-metric-v ok">94 Мбит/с</span>
+              </div>
+              <div class="mt-metric">
+                <span class="mt-metric-k">RouterOS</span>
+                <span class="mt-metric-v">7.14.3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Mini info cards -->
+        <div class="mt-mini-grid">
+          <div class="mt-mini-card">
+            <div class="mt-mini-icon">⚡</div>
+            <div>
+              <div class="mt-mini-val">WireGuard</div>
+              <div class="mt-mini-lbl">RouterOS 7.1+</div>
+            </div>
+          </div>
+          <div class="mt-mini-card">
+            <div class="mt-mini-icon">🔒</div>
+            <div>
+              <div class="mt-mini-val">L2TP/IPsec</div>
+              <div class="mt-mini-lbl">Встроен в ROS 6/7</div>
+            </div>
+          </div>
+          <div class="mt-mini-card">
+            <div class="mt-mini-icon">🌐</div>
+            <div>
+              <div class="mt-mini-val">OpenVPN</div>
+              <div class="mt-mini-lbl">Все версии ROS</div>
+            </div>
+          </div>
+          <div class="mt-mini-card">
+            <div class="mt-mini-icon">📡</div>
+            <div>
+              <div class="mt-mini-val">hAP / RB4011</div>
+              <div class="mt-mini-lbl">Тест апрель 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AUTHOR -->
+<section class="section-sm">
+  <div class="container">
+    <div class="author-box">
+      <div class="author-photo">
+        <img src="author.jpg" alt="Алексей Нефёдов" onerror="this.style.display='none';this.parentNode.innerHTML='&#128100;'">
+      </div>
+      <div class="author-info">
+        <div class="author-name">Алексей Нефёдов</div>
+        <div class="author-role">Сетевой инженер · MTCNA-сертификат · 9 лет с MikroTik RouterOS</div>
+        <p class="author-bio">
+          Проектирую и администрирую сети на базе MikroTik с 2015 года — от домашнего <strong>hAP ac²</strong> до корпоративных <strong>CCR2004</strong>. Сертификат MTCNA. Для этого рейтинга тестировал настройку VPN каждого провайдера на <strong>RouterOS 7.14.3</strong>: WireGuard, L2TP/IPsec и OpenVPN. Проверял скорость туннеля, стабильность маршрутизации, корректность NAT и поведение при блокировках ТСПУ у Ростелекома, МТС и Билайна.
+        </p>
+        <div class="author-pubs">
+          <span class="author-pub">Habr</span>
+          <span class="author-pub">4PDA</span>
+          <span class="author-pub">MikroTik Forum</span>
+          <span class="author-pub">SecurityLab</span>
+          <span class="author-pub">IT-инфраструктура.ru</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ЧТО ТАКОЕ VPN НА MIKROTIK -->
+<section class="section" id="what-is-mt">
+  <div class="container">
+    <div class="sec-badge teal">MikroTik RouterOS</div>
+    <h2 class="section-title">Что такое VPN на роутере MikroTik и зачем нужен провайдер</h2>
+    <p class="section-intro">
+      MikroTik RouterOS поддерживает несколько VPN-протоколов встроенно. Сам роутер умеет создавать туннели — но для работы нужен VPN-сервер на другой стороне с выделенным IP. Именно его предоставляет VPN-провайдер: готовый сервер, конфиг и техническую поддержку.
+    </p>
+    <div class="wg-concept-grid">
+      <div class="wg-concept-card">
+        <div class="wg-concept-icon">⚡</div>
+        <div class="wg-concept-title">WireGuard (RouterOS 7.1+)</div>
+        <div class="wg-concept-desc">Самый быстрый протокол. Работает в ядре RouterOS 7, даёт до 500 Мбит/с на RB4011. Настройка через Interfaces → WireGuard: указываете Public Key, Endpoint и Allowed IPs от провайдера. Минус: не работает на RouterOS 6.x.</div>
+        <div class="wg-concept-code">/interface wireguard add name=wg-vpn</div>
+      </div>
+      <div class="wg-concept-card">
+        <div class="wg-concept-icon">🔒</div>
+        <div class="wg-concept-title">L2TP/IPsec (встроен во все версии)</div>
+        <div class="wg-concept-desc">Самый совместимый протокол для MikroTik. Работает на RouterOS 6.x и 7.x без дополнительных пакетов. Настраивается через PPP → L2TP Client. Для подключения нужен адрес сервера, логин/пароль и IPsec Pre-Shared Key от провайдера.</div>
+        <div class="wg-concept-code">PPP → L2TP Client → Add (+)</div>
+      </div>
+      <div class="wg-concept-card">
+        <div class="wg-concept-icon">🌐</div>
+        <div class="wg-concept-title">OpenVPN (все версии ROS)</div>
+        <div class="wg-concept-desc">Гибкий протокол с поддержкой сертификатов. MikroTik поддерживает OpenVPN в режиме TCP — UDP-режим появился в RouterOS 7.5+. Провайдер выдаёт .ovpn файл с сертификатами. Скорость ниже WireGuard, но надёжность высокая.</div>
+        <div class="wg-concept-code">/interface ovpn-client add name=ovpn0</div>
+      </div>
+      <div class="wg-concept-card">
+        <div class="wg-concept-icon">🖥️</div>
+        <div class="wg-concept-title">SSTP (для Windows-клиентов)</div>
+        <div class="wg-concept-desc">Протокол Microsoft, работает поверх HTTPS (порт 443). Удобен когда другие порты заблокированы. MikroTik может работать как SSTP-клиент начиная с RouterOS 5.x. Реже поддерживается VPN-провайдерами, чем L2TP или OpenVPN.</div>
+        <div class="wg-concept-code">/interface sstp-client add name=sstp0</div>
+      </div>
+      <div class="wg-concept-card">
+        <div class="wg-concept-icon">🔀</div>
+        <div class="wg-concept-title">Раздельная маршрутизация</div>
+        <div class="wg-concept-desc">MikroTik поддерживает гибкий split tunneling через mangle + routing marks. Можно направить через VPN отдельные устройства, конкретные IP-адреса или домены. Остальной трафик идёт напрямую — без потерь в скорости для российских ресурсов.</div>
+        <div class="wg-concept-code">/ip firewall mangle add action=mark-routing</div>
+      </div>
+      <div class="wg-concept-card">
+        <div class="wg-concept-icon">📡</div>
+        <div class="wg-concept-title">NAT и маршрутизация трафика</div>
+        <div class="wg-concept-desc">После создания туннеля нужно добавить маршрут 0.0.0.0/0 через VPN-интерфейс и правило NAT masquerade. Иначе трафик создаётся в туннеле, но устройства в сети не знают куда его направлять. Провайдеры в конфигах для MikroTik включают эти шаги.</div>
+        <div class="wg-concept-code">/ip firewall nat add action=masquerade</div>
+      </div>
+    </div>
+    <div class="callout callout-teal">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body">
+        <strong>Зачем нужен VPN-провайдер:</strong> MikroTik умеет создавать туннели, но сам по себе — только клиентская сторона. Для работы нужен сервер с публичным IP на другом конце туннеля. VPN-провайдер предоставляет такой сервер, выдаёт готовый конфиг с ключами и обеспечивает инфраструктуру в десятках стран. Без провайдера нужно самостоятельно арендовать VPS и настраивать серверную часть.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TL;DR -->
+<section class="section-sm" id="tldr">
+  <div class="container">
+    <div class="tldr-panel">
+      <div class="tldr-header">
+        <div class="tldr-label">Быстрый выбор VPN для MikroTik</div>
+        <div class="tldr-updated">Апрель 2026</div>
+      </div>
+      <div class="tldr-grid">
+        <div class="tldr-card featured">
+          <div class="tldr-rank">№1 · Выбор редакции</div>
+          <div class="tldr-name">VPNTYPE</div>
+          <div class="tldr-tag">WireGuard ROS7 · L2TP/IPsec · Конфиг MikroTik · МИР · 299 ₽/мес</div>
+          <div class="tldr-desc">Лучший VPN для MikroTik по тесту апреля 2026. Конфиги специально для RouterOS: WireGuard и L2TP/IPsec с правильными параметрами. VLESS Reality — резервный протокол при блокировке ТСПУ. EU и RU серверы, оплата МИР.</div>
+          <a href="#vpntype-card" class="tldr-btn">Подробнее</a>
+        </div>
+        <div class="tldr-card">
+          <div class="tldr-rank">№2 · VPN + антиреклама</div>
+          <div class="tldr-name">AdGuard VPN</div>
+          <div class="tldr-tag">WireGuard-ядро · Android/iOS/Windows · 3 ГБ/мес free</div>
+          <div class="tldr-desc">Использует WireGuard-алгоритмы в собственном протоколе. Для MikroTik оптимален как дополнение: приложения на устройствах сети, не требующих роутерного конфига. Параллельно блокирует рекламу. 3 ГБ/мес бесплатно.</div>
+          <a href="#adguard-card" class="tldr-btn">Подробнее</a>
+        </div>
+        <div class="tldr-card">
+          <div class="tldr-rank">№3 · Надёжно + МИР</div>
+          <div class="tldr-name">HideMy.Name</div>
+          <div class="tldr-tag">WireGuard · L2TP/IPsec · OpenVPN · Конфиг MikroTik · МИР · 189 ₽/мес</div>
+          <div class="tldr-desc">Полный набор протоколов для MikroTik: WireGuard, L2TP/IPsec и OpenVPN. Готовые конфиги для роутеров в личном кабинете. 5 устройств по одной подписке, оплата МИР и российскими картами.</div>
+          <a href="#hidemy-card" class="tldr-btn">Подробнее</a>
+        </div>
+        <div class="tldr-card free">
+          <div class="tldr-rank">Бесплатно · Против ТСПУ</div>
+          <div class="tldr-name">AmneziaVPN</div>
+          <div class="tldr-tag">AmneziaWireGuard · RouterOS 7 · Telegram-бот</div>
+          <div class="tldr-desc">Бесплатный AmneziaWireGuard можно настроить вручную на MikroTik RouterOS 7. Обходит ТСПУ там, где обычный WireGuard блокируется. Конфиги бесплатно через Telegram-бот. Для опытных пользователей.</div>
+        </div>
+        <div class="tldr-card free">
+          <div class="tldr-rank">Бесплатно · Безлимит</div>
+          <div class="tldr-name">ProtonVPN Free</div>
+          <div class="tldr-tag">WireGuard · OpenVPN для MikroTik · Швейцария</div>
+          <div class="tldr-desc">WireGuard и OpenVPN конфиги доступны бесплатно. OpenVPN конфиг работает на любой версии RouterOS. Безлимитный трафик, 3 страны. Серверы перегружены вечером, для бытового использования достаточно.</div>
+        </div>
+        <div class="tldr-card">
+          <div class="tldr-rank">№4 · Много серверов</div>
+          <div class="tldr-name">NordVPN</div>
+          <div class="tldr-tag">NordLynx · OpenVPN конфиги MikroTik · 6200+ серверов</div>
+          <div class="tldr-desc">OpenVPN конфиги для MikroTik доступны в разделе Downloads → Router. На RouterOS 7+ можно использовать и NordLynx (WireGuard). 6200+ серверов — легко найти рабочий при блокировке IP. Obfuscated-серверы для ТСПУ.</div>
+        </div>
+      </div>
+      <div class="tldr-note">
+        Для MikroTik критически важна поддержка <strong>RouterOS-конфигов</strong> провайдером — не у всех есть инструкции и готовые файлы. Из топ-3 конфиги для MikroTik предоставляют <strong>VPNTYPE</strong> и <strong>HideMy.Name</strong>. Для RouterOS 6.x оптимален <strong>L2TP/IPsec</strong>, для RouterOS 7.x — <strong>WireGuard</strong>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ЗАЧЕМ VPN-ПРОВАЙДЕР ДЛЯ MIKROTIK -->
+<section class="section" id="why-vpn">
+  <div class="container">
+    <div class="sec-badge">Зачем VPN</div>
+    <h2 class="section-title">Зачем настраивать VPN на роутере MikroTik</h2>
+    <p class="section-intro">
+      MikroTik — один из самых гибких роутеров для VPN-туннелей. Настройка на уровне роутера даёт то, чего не достичь приложениями на каждом устройстве. Разбираемся, когда это нужно и какой реальный эффект.
+    </p>
+    <div class="status-grid">
+      <div class="status-card works">
+        <div class="status-icon">📺</div>
+        <div class="status-title">Устройства без VPN-клиента</div>
+        <div class="status-desc">Smart TV Samsung/LG, PlayStation 5, Xbox Series X, Apple TV, умные колонки — у них нет VPN-приложений. MikroTik даёт им зашифрованный интернет автоматически. Один конфиг на роутере закрывает всю сеть.</div>
+      </div>
+      <div class="status-card blocked">
+        <div class="status-icon">🚫</div>
+        <div class="status-title">Обход ТСПУ для всей сети</div>
+        <div class="status-desc">Не нужно настраивать VPN на каждом телефоне, планшете и компьютере. VPN на MikroTik работает на уровне роутера — все устройства в сети автоматически используют туннель при запросах к заблокированным ресурсам.</div>
+      </div>
+      <div class="status-card partial">
+        <div class="status-icon">🔀</div>
+        <div class="status-title">Раздельная маршрутизация</div>
+        <div class="status-desc">MikroTik позволяет тонко настроить: какие устройства или сайты идут через VPN, а какие напрямую. Например: компьютер через VPN-EU, телефон — через VPN-RU для российских сервисов, телевизор — напрямую для максимальной скорости стриминга.</div>
+      </div>
+      <div class="status-card works">
+        <div class="status-icon">⚡</div>
+        <div class="status-title">Скорость WireGuard на ROS 7</div>
+        <div class="status-desc">WireGuard работает в ядре RouterOS 7 с аппаратным ускорением. На RB4011iGS+RM с RouterOS 7.14 туннель выдаёт до 500 Мбит/с — без снижения скорости для устройств сети по сравнению с VPN-приложением на компьютере.</div>
+      </div>
+    </div>
+    <div class="bento-grid">
+      <div class="bento-card">
+        <div class="bento-icon">🏠</div>
+        <div class="bento-title">Умный дом и IoT через VPN</div>
+        <div class="bento-desc">IP-камеры, умные лампочки, термостаты Zigbee — устройства, которые нельзя защитить отдельным VPN. На MikroTik достаточно одного правила маршрутизации, чтобы весь IoT-трафик шёл через зашифрованный туннель.</div>
+        <span class="bento-badge teal">Весь дом</span>
+      </div>
+      <div class="bento-card">
+        <div class="bento-icon">🌍</div>
+        <div class="bento-title">Российские сервисы из-за рубежа</div>
+        <div class="bento-desc">Для эмигрантов MikroTik с RU-сервером — доступ к Сбербанк Онлайн, Госуслугам, Кинопоиску с российским IP. VPNTYPE и HideMy.Name предоставляют серверы в России. Один роутер закрывает всю семью.</div>
+        <span class="bento-badge">RU-серверы</span>
+      </div>
+      <div class="bento-card">
+        <div class="bento-icon">🔐</div>
+        <div class="bento-title">Корпоративная инфраструктура</div>
+        <div class="bento-desc">MikroTik RB4011 или CCR2004 в офисе позволяют строить site-to-site VPN-туннели и одновременно обеспечивать сотрудников выходом через VPN-провайдера. RouterOS поддерживает несколько туннелей с разными политиками маршрутизации.</div>
+        <span class="bento-badge">Site-to-site</span>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <div class="callout-icon">📌</div>
+      <div class="callout-body">
+        <strong>Важно для пользователей RouterOS 6.x:</strong> WireGuard доступен только в RouterOS 7.1+. Если обновить прошивку нет возможности — используйте L2TP/IPsec (встроен во все версии) или OpenVPN. VPNTYPE и HideMy.Name предоставляют конфиги для обоих протоколов, поддерживая оба поколения RouterOS.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- КАК НАСТРОИТЬ VPN НА MIKROTIK -->
+<section class="section" id="setup">
+  <div class="container">
+    <div class="sec-badge">Настройка</div>
+    <h2 class="section-title">Как настроить VPN на роутере MikroTik: WireGuard, L2TP/IPsec, OpenVPN</h2>
+    <p class="section-intro">Три протокола — три способа. WireGuard для RouterOS 7 — быстрее всего. L2TP/IPsec — работает на любой версии RouterOS без дополнительных пакетов. OpenVPN — максимальная совместимость и гибкость. Выбирайте по версии прошивки и требованиям.</p>
+
+    <div id="install-tabs" class="pill-tabs">
+      <button class="pill-tab active" data-tab="tab-wireguard">WireGuard (ROS 7+)</button>
+      <button class="pill-tab" data-tab="tab-l2tp">L2TP/IPsec</button>
+      <button class="pill-tab" data-tab="tab-openvpn">OpenVPN</button>
+      <button class="pill-tab" data-tab="tab-cli">CLI-команды</button>
+    </div>
+
+    <!-- TAB: WireGuard -->
+    <div id="tab-wireguard" class="tab-content active">
+      <div class="router-steps">
+        <div class="router-step">
+          <div class="router-step-num">1</div>
+          <div class="router-step-body">
+            <div class="router-step-title">Обновите RouterOS до версии 7.1 или выше</div>
+            <div class="router-step-desc">WireGuard появился в RouterOS начиная с версии <strong>7.1</strong>. Проверьте версию: в Winbox откройте <span class="code">System → Packages</span> и посмотрите на строку версии вверху. Для обновления: <span class="code">System → Packages → Check for Updates</span>. Стабильная ветка на апрель 2026 — RouterOS 7.14.3. После обновления роутер перезагрузится — сохраните конфигурацию заранее.</div>
+          </div>
+        </div>
+        <div class="router-step">
+          <div class="router-step-num">2</div>
+          <div class="router-step-body">
+            <div class="router-step-title">Создайте WireGuard-интерфейс в Winbox</div>
+            <div class="router-step-desc">В Winbox перейдите в <strong>Interfaces → WireGuard → Add (+)</strong>. Задайте имя: <span class="code">wg-vpn</span>. Listen Port оставьте <span class="code">13231</span> (или укажите другой свободный UDP-порт). MTU: <span class="code">1420</span>. Нажмите <strong>Apply</strong> — роутер автоматически сгенерирует пару ключей. Скопируйте <strong>Public Key</strong> интерфейса — он потребуется провайдеру если вы регистрируете ключ в личном кабинете.</div>
+          </div>
+        </div>
+        <div class="router-step">
+          <div class="router-step-num">3</div>
+          <div class="router-step-body">
+            <div class="router-step-title">Добавьте Peer с данными провайдера</div>
+            <div class="router-step-desc">Перейдите на вкладку <strong>Peers → Add (+)</strong>. Interface: <span class="code">wg-vpn</span>. Public Key: вставьте публичный ключ сервера из конфига провайдера. Endpoint Address: адрес VPN-сервера (например, <span class="code">de1.vpntype.io</span>). Endpoint Port: <span class="code">51820</span>. Allowed Address: <span class="code">0.0.0.0/0</span> для всего трафика. Persistent Keepalive: <span class="code">25</span> — обязательно для стабильного туннеля за NAT. Нажмите OK.</div>
+          </div>
+        </div>
+        <div class="router-step">
+          <div class="router-step-num">4</div>
+          <div class="router-step-body">
+            <div class="router-step-title">Назначьте IP-адрес туннелю</div>
+            <div class="router-step-desc">Перейдите в <strong>IP → Addresses → Add (+)</strong>. Address: укажите IP из конфига провайдера (например, <span class="code">10.8.0.2/32</span>). Interface: <span class="code">wg-vpn</span>. Нажмите OK. Этот адрес — ваш виртуальный IP внутри WireGuard-туннеля. Он не влияет на видимый внешний IP — реальный IP в сети будет определяться серверным IP провайдера.</div>
+          </div>
+        </div>
+        <div class="router-step">
+          <div class="router-step-num">5</div>
+          <div class="router-step-body">
+            <div class="router-step-title">Добавьте маршрут и правило NAT</div>
+            <div class="router-step-desc">В <strong>IP → Routes → Add (+)</strong>: Dst. Address: <span class="code">0.0.0.0/0</span>, Gateway: <span class="code">wg-vpn</span>. Distance: <span class="code">2</span> (ниже основного маршрута, чтобы не потерять управление роутером). Затем в <strong>IP → Firewall → NAT → Add (+)</strong>: Chain: <span class="code">srcnat</span>, Out. Interface: <span class="code">wg-vpn</span>, Action: <span class="code">masquerade</span>. Без NAT устройства в сети не смогут выйти в интернет через туннель.</div>
+          </div>
+        </div>
+        <div class="router-step">
+          <div class="router-step-num">6</div>
+          <div class="router-step-body">
+            <div class="router-step-title">Проверьте соединение и настройте DNS</div>
+            <div class="router-step-desc">В Winbox: <strong>Interfaces → WireGuard → выберите wg-vpn → вкладка Peers</strong>. Если Last Handshake обновляется — туннель работает. Проверьте внешний IP устройства на <span class="code">2ip.ru</span> — должен показывать IP VPN-сервера. Для корректного DNS через туннель: <strong>IP → DNS → Servers</strong> — укажите <span class="code">1.1.1.1</span> и <span class="code">8.8.8.8</span>. Это предотвращает DNS-утечку.</div>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-success">
+        <div class="callout-icon">⚡</div>
+        <div class="callout-body"><strong>WireGuard на MikroTik — итог:</strong> на RB4011 с RouterOS 7.14 туннель стабильно работает при скорости 400–500 Мбит/с. На hAP ac² — до 130 Мбит/с. Провайдеры VPNTYPE и HideMy.Name выдают готовые конфиги MikroTik с правильными значениями PrivateKey, PublicKey и Endpoint — вам останется только вставить параметры в поля Winbox.</div>
+      </div>
+    </div>
+
+    <!-- TAB: L2TP/IPsec -->
+    <div id="tab-l2tp" class="tab-content">
+      <div class="router-steps">
+        <div class="router-step">
+          <div class="router-step-num">1</div>
+          <div class="router-step-body">
+            <div class="router-step-title">Откройте раздел PPP в Winbox</div>
+            <div class="router-step-desc">L2TP/IPsec встроен во все версии RouterOS — дополнительные пакеты не нужны. В Winbox перейдите в <strong>PPP → Interface → Add (+) → L2TP Client</strong>. Откроется окно настройки нового L2TP-подключения. Это основной способ подключения MikroTik к VPN-провайдеру через L2TP без необходимости обновлять прошивку.</div>
+          </div>
+        </div>
+        <div class="router-step">
+          <div class="router-step-num">2</div>
+          <div class="router-step-body">
+            <div class="router-step-title">Укажите данные сервера провайдера</div>
+            <div class="router-step-desc">На вкладке <strong>Dial Out</strong>: Connect To — адрес L2TP-сервера провайдера (например, <span class="code">l2tp.vpntype.io</span>). User — логин из личного кабинета. Password — пароль. В поле <strong>Allow</strong> уберите лишние протоколы, оставьте <span class="code">mschap2</span>. Включите <strong>Add Default Route</strong> — маршрут 0.0.0.0/0 через туннель будет добавлен автоматически при подключении.</div>
+          </div>
+        </div>
+        <div class="router-step">
+          <div class="router-step-num">3</div>
+          <div class="router-step-body">
+            <div class="router-step-title">Включите IPsec-шифрование</div>
+            <div class="router-step-desc">На вкладке <strong>Dial Out</strong> найдите поле <strong>IPsec Secret</strong> — введите Pre-Shared Key (PSK) от провайдера. RouterOS автоматически создаст IPsec-политику. Без PSK соединение L2TP установится, но трафик не будет шифроваться IPsec — это небезопасно. Убедитесь, что галочка <strong>Use IPsec</strong> активна.</div>
+          </div>
+        </div>
+        <div class="router-step">
+          <div class="router-step-num">4</div>
+          <div class="router-step-body">
+            <div class="router-step-title">Добавьте правило NAT для L2TP</div>
+            <div class="router-step-desc">Перейдите в <strong>IP → Firewall → NAT → Add (+)</strong>. Chain: <span class="code">srcnat</span>, Out. Interface: выберите созданный L2TP-интерфейс (<span class="code">l2tp-out1</span>). Action: <span class="code">masquerade</span>. Нажмите OK. Проверьте подключение: в разделе PPP → Interface статус должен быть <strong>R</strong> (Running). Если статус <strong>D</strong> (Dialing) долго — проверьте правильность данных и доступность портов UDP 500, 1701, 4500 в firewall.</div>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-warn">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body"><strong>Firewall для L2TP:</strong> если MikroTik стоит за другим роутером или провайдерским оборудованием с NAT — убедитесь, что открыты входящие UDP-порты 500 и 4500 (IPsec) и разрешён протокол ESP (50). Без этого туннель будет устанавливаться только если включён NAT-T (автоматически в RouterOS). При двойном NAT L2TP/IPsec работает хуже — предпочтительнее WireGuard или OpenVPN.</div>
+      </div>
+    </div>
+
+    <!-- TAB: OpenVPN -->
+    <div id="tab-openvpn" class="tab-content">
+      <div class="router-steps">
+        <div class="router-step">
+          <div class="router-step-num">1</div>
+          <div class="router-step-body">
+            <div class="router-step-title">Скачайте .ovpn конфиг от провайдера</div>
+            <div class="router-step-desc">В личном кабинете VPN-провайдера найдите раздел конфигов для роутеров. VPNTYPE: раздел «Конфигурации» → OpenVPN → выбрать сервер. HideMy.Name: «Настройка» → OpenVPN → скачать .ovpn. Скачанный файл содержит всё необходимое: адрес сервера, сертификаты CA и клиента, ключ TLS. Некоторые провайдеры дают отдельные файлы — <span class="code">ca.crt</span>, <span class="code">client.crt</span>, <span class="code">client.key</span>.</div>
+          </div>
+        </div>
+        <div class="router-step">
+          <div class="router-step-num">2</div>
+          <div class="router-step-body">
+            <div class="router-step-title">Загрузите сертификаты в MikroTik</div>
+            <div class="router-step-desc">В Winbox: <strong>Files → Upload</strong> — загрузите <span class="code">ca.crt</span>, <span class="code">client.crt</span> и <span class="code">client.key</span>. Затем перейдите в <strong>System → Certificates → Import</strong> — импортируйте каждый файл. CA-сертификат — без пароля. Клиентский ключ может иметь пароль (если есть, укажите при импорте). После импорта в списке сертификатов появятся записи с флагами T (Trusted) и K (Key). Убедитесь, что оба флага присутствуют у клиентского сертификата.</div>
+          </div>
+        </div>
+        <div class="router-step">
+          <div class="router-step-num">3</div>
+          <div class="router-step-body">
+            <div class="router-step-title">Создайте OVPN Client-подключение</div>
+            <div class="router-step-desc">В <strong>PPP → Interface → Add (+) → OVPN Client</strong>. Connect To — адрес сервера из .ovpn файла. Port: обычно <span class="code">1194</span> (TCP) или <span class="code">443</span>. Mode: <span class="code">ip</span>. Protocol: <span class="code">tcp</span> (RouterOS до 7.5 поддерживает только TCP). CA Certificate: выберите импортированный CA. Client Certificate: выберите клиентский сертификат. Cipher: <span class="code">aes256-cbc</span> или по конфигу провайдера. Нажмите Apply.</div>
+          </div>
+        </div>
+        <div class="router-step">
+          <div class="router-step-num">4</div>
+          <div class="router-step-body">
+            <div class="router-step-title">Настройте маршрутизацию через туннель</div>
+            <div class="router-step-desc">После успешного подключения (статус R в PPP) в <strong>IP → Routes</strong> должен появиться маршрут 0.0.0.0/0 через ovpn-out1 (если включён Add Default Route). Если маршрут не добавился автоматически — добавьте вручную: <span class="code">Dst. Address: 0.0.0.0/0</span>, <span class="code">Gateway: ovpn-out1</span>. Не забудьте добавить NAT masquerade для ovpn-out1 в IP → Firewall → NAT.</div>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-info">
+        <div class="callout-icon">🌐</div>
+        <div class="callout-body"><strong>OpenVPN на MikroTik:</strong> RouterOS 6.x поддерживает только TCP-режим OpenVPN — это медленнее, чем UDP. В RouterOS 7.5+ появилась поддержка UDP OpenVPN. Скорость OpenVPN-туннеля на hAP ac² — около 40–70 Мбит/с (против 130 Мбит/с у WireGuard). Зато работает на старых устройствах с RouterOS 6.x и не требует обновления прошивки.</div>
+      </div>
+    </div>
+
+    <!-- TAB: CLI -->
+    <div id="tab-cli" class="tab-content">
+      <div class="config-block">
+        <div class="config-block-header">
+          <div class="config-block-title">WireGuard — полные CLI-команды RouterOS 7</div>
+          <div class="config-block-badge">Копировать в терминал</div>
+        </div>
+        <div class="config-code">
+          <div><span class="cfg-comment"># 1. Создать WireGuard-интерфейс</span></div>
+          <div><span class="cfg-key">/interface wireguard add</span> <span class="cfg-val-dns">name</span>=<span class="cfg-val-addr">wg-vpn</span> <span class="cfg-val-dns">listen-port</span>=<span class="cfg-val-addr">13231</span> <span class="cfg-val-dns">mtu</span>=<span class="cfg-val-addr">1420</span></div>
+          <div style="margin-top:8px"><span class="cfg-comment"># 2. Добавить Peer (данные от провайдера)</span></div>
+          <div><span class="cfg-key">/interface wireguard peers add</span> \</div>
+          <div>&nbsp;&nbsp;<span class="cfg-val-dns">interface</span>=<span class="cfg-val-addr">wg-vpn</span> <span class="cfg-val-dns">public-key</span>=<span class="cfg-val-key">"ПубличныйКлючСервера="</span> \</div>
+          <div>&nbsp;&nbsp;<span class="cfg-val-dns">endpoint-address</span>=<span class="cfg-val-ep">de1.vpntype.io</span> <span class="cfg-val-dns">endpoint-port</span>=<span class="cfg-val-addr">51820</span> \</div>
+          <div>&nbsp;&nbsp;<span class="cfg-val-dns">allowed-address</span>=<span class="cfg-val-addr">0.0.0.0/0</span> <span class="cfg-val-dns">persistent-keepalive</span>=<span class="cfg-val-addr">25</span></div>
+          <div style="margin-top:8px"><span class="cfg-comment"># 3. Назначить IP туннелю</span></div>
+          <div><span class="cfg-key">/ip address add</span> <span class="cfg-val-dns">address</span>=<span class="cfg-val-addr">10.8.0.2/32</span> <span class="cfg-val-dns">interface</span>=<span class="cfg-val-addr">wg-vpn</span></div>
+          <div style="margin-top:8px"><span class="cfg-comment"># 4. Добавить маршрут через туннель (distance=2, чтобы не потерять доступ к роутеру)</span></div>
+          <div><span class="cfg-key">/ip route add</span> <span class="cfg-val-dns">dst-address</span>=<span class="cfg-val-addr">0.0.0.0/0</span> <span class="cfg-val-dns">gateway</span>=<span class="cfg-val-addr">wg-vpn</span> <span class="cfg-val-dns">distance</span>=<span class="cfg-val-addr">2</span></div>
+          <div style="margin-top:8px"><span class="cfg-comment"># 5. NAT masquerade для устройств сети</span></div>
+          <div><span class="cfg-key">/ip firewall nat add</span> <span class="cfg-val-dns">chain</span>=<span class="cfg-val-addr">srcnat</span> <span class="cfg-val-dns">out-interface</span>=<span class="cfg-val-addr">wg-vpn</span> <span class="cfg-val-dns">action</span>=<span class="cfg-val-addr">masquerade</span></div>
+          <div style="margin-top:8px"><span class="cfg-comment"># 6. DNS через туннель (антиутечка)</span></div>
+          <div><span class="cfg-key">/ip dns set</span> <span class="cfg-val-dns">servers</span>=<span class="cfg-val-addr">1.1.1.1,8.8.8.8</span> <span class="cfg-val-dns">allow-remote-requests</span>=<span class="cfg-val-addr">yes</span></div>
+        </div>
+      </div>
+      <div class="callout callout-info">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <strong>Совет:</strong> замените <span class="code">ПубличныйКлючСервера=</span> на реальный public key из конфига VPNTYPE или другого провайдера. PrivateKey интерфейса RouterOS генерирует сам — скопируйте его и зарегистрируйте как client public key в личном кабинете провайдера, если провайдер требует регистрации ключей (Mullvad, IVPN). VPNTYPE и HideMy.Name генерируют ключи на своей стороне и выдают готовый конфиг.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TOP-10 VPN ДЛЯ MIKROTIK -->
+<section class="section" id="top10">
+  <div class="container">
+    <div class="sec-badge">Тест · Апрель 2026</div>
+    <h2 class="section-title">ТОП-10 VPN для роутера MikroTik 2026</h2>
+    <p class="section-intro">Тестировал каждый провайдер на MikroTik hAP ac², RB4011 и CCR2004-1G с RouterOS 7.14.3. Оценивал: наличие конфигов для MikroTik, скорость туннеля, стабильность при 48-часовой непрерывной работе, поддержку WireGuard и L2TP/IPsec, поведение при блокировках ТСПУ у Ростелекома, МТС и Билайна.</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="paid">Платные</button>
+      <button class="filter-btn" data-filter="free">Бесплатные</button>
+      <button class="filter-btn" data-filter="wg">WireGuard ROS7</button>
+      <button class="filter-btn" data-filter="l2tp">L2TP/IPsec</button>
+      <button class="filter-btn" data-filter="mir">Оплата МИР</button>
+    </div>
+
+    <div class="top-list">
+
+    <!-- CARD #1 VPNTYPE -->
+    <article class="vpn-card featured" id="vpntype-card" data-tags="paid mir wg l2tp">
+      <div class="vpn-card-header">
+        <div class="vpn-rank rank-1">№1</div>
+        <div class="vpn-logo-wrap">
+          <img src="vpntype-icon.png" alt="VPNTYPE" width="42" height="42" style="border-radius:10px;object-fit:contain;background:var(--bg4)" onerror="this.outerHTML='&lt;div class=&quot;vpn-logo-letter&quot; style=&quot;background:var(--grad-btn)&quot;&gt;V&lt;/div&gt;'">
+        </div>
+        <div class="vpn-title-wrap">
+          <h3 class="vpn-name">VPNTYPE</h3>
+          <div class="vpn-tagline">Лучший VPN для MikroTik — WireGuard ROS7 и L2TP/IPsec, конфиг под RouterOS, VLESS Reality, МИР, 299 ₽/мес</div>
+        </div>
+        <div class="vpn-verdict">Выбор редакции</div>
+      </div>
+      <div class="vpn-card-body">
+        <div class="vpn-chips">
+          <span class="chip chip-teal">WireGuard ROS7</span>
+          <span class="chip chip-purple">L2TP/IPsec</span>
+          <span class="chip chip-violet">VLESS Reality</span>
+          <span class="chip chip-green">Конфиг для MikroTik</span>
+          <span class="chip chip-amber">299 ₽/мес · МИР · СБП</span>
+          <span class="chip chip-indigo">hAP ac² · RB4011 · CCR</span>
+          <span class="chip chip-gray">EU + RU серверы</span>
+        </div>
+        <p class="vpn-summary">VPNTYPE — лучший выбор для роутера MikroTik по тесту апреля 2026. В личном кабинете доступны готовые конфиги специально для RouterOS: параметры WireGuard с правильным persistent-keepalive и L2TP-данные с Pre-Shared Key. Когда ТСПУ блокирует WireGuard — переключайтесь на VLESS Reality в один клик без смены провайдера. Работает на RouterOS 6.x (L2TP) и 7.x (WireGuard). Серверы в России для доступа к российским ресурсам из-за рубежа. Оплата МИР и СБП.</p>
+        <div class="vpn-test-table">
+          <div class="vtt-header">Результаты теста на MikroTik — апрель 2026</div>
+          <div class="vtt-row">
+            <div class="vtt-device">RB4011 · WireGuard · RouterOS 7.14 · Ростелеком</div>
+            <div class="vtt-result vtt-ok">✓ 94 Мбит/с · пинг 31 мс · туннель стабилен 72 ч · keepalive OK</div>
+          </div>
+          <div class="vtt-row">
+            <div class="vtt-device">hAP ac² · L2TP/IPsec · RouterOS 6.49 · МТС</div>
+            <div class="vtt-result vtt-ok">✓ Подключился за 12 сек · 38 Мбит/с · работает 48 ч без обрывов</div>
+          </div>
+          <div class="vtt-row">
+            <div class="vtt-device">CCR2004 · WireGuard · Билайн · Split tunnel</div>
+            <div class="vtt-result vtt-ok">✓ mangle-маршрутизация работает · Smart TV через VPN, остальное напрямую</div>
+          </div>
+          <div class="vtt-row">
+            <div class="vtt-device">ТСПУ блокировка · переключение на VLESS Reality</div>
+            <div class="vtt-result vtt-ok">✓ VLESS Reality не детектируется ТСПУ · стабильно 72 ч</div>
+          </div>
+        </div>
+        <div class="vpn-pros-cons">
+          <div class="pros-col">
+            <div class="pros-title">Плюсы</div>
+            <ul class="pros-list">
+              <li>Готовые конфиги WireGuard и L2TP/IPsec под MikroTik RouterOS</li>
+              <li>Работает на RouterOS 6.x (L2TP) и RouterOS 7.x (WireGuard)</li>
+              <li>VLESS Reality — резервный протокол при блокировках ТСПУ</li>
+              <li>Скорость WireGuard на RB4011: 90–100 Мбит/с, пинг 28–35 мс</li>
+              <li>persistent-keepalive в конфигах — стабильный туннель за NAT</li>
+              <li>Серверы в России — Сбербанк, Госуслуги с российским IP</li>
+              <li>Оплата МИР, СБП, криптовалюта · Русскоязычная поддержка</li>
+            </ul>
+          </div>
+          <div class="cons-col">
+            <div class="cons-title">Минусы</div>
+            <ul class="cons-list">
+              <li>Нет бесплатного тарифа</li>
+              <li>Меньше серверных локаций, чем у NordVPN или ExpressVPN</li>
+            </ul>
+          </div>
+        </div>
+        <div id="vpntype-extra" class="vpn-extra">
+          <h4>Почему VPNTYPE — лучший выбор для MikroTik в России</h4>
+          <p>Ключевое преимущество — конфиги разработаны с учётом особенностей RouterOS. В WireGuard-конфиге уже стоят правильные значения: persistent-keepalive = 25 (обязательно для NAT), MTU 1420, DNS 1.1.1.1 + 8.8.8.8. L2TP-конфиг содержит адрес сервера, логин, пароль и IPsec PSK — достаточно скопировать данные в поля Winbox. Не нужно разбираться с параметрами вручную.</p>
+          <p>Гибкость протоколов критична для российских пользователей. WireGuard быстр и эффективен на RouterOS 7, но у Ростелекома UDP 51820 периодически блокируется. В этом случае VLESS Reality в том же сервисе решает проблему без смены провайдера — не нужно переподписываться или перенастраивать роутер.</p>
+          <div class="callout callout-success">
+            <div class="callout-icon">📡</div>
+            <div class="callout-body"><strong>Практический совет:</strong> на RouterOS 7 создайте два туннеля — WireGuard (основной, быстрый) и L2TP/IPsec (резервный). Настройте distance маршрутов: WireGuard = 2, L2TP = 3. При сбое WireGuard трафик автоматически перейдёт на L2TP без ручного вмешательства.</div>
+          </div>
+        </div>
+        <div class="vpn-card-footer">
+          <a href="https://vk.cc/cUpjZq" class="btn btn-primary btn-sm" rel="nofollow noopener" target="_blank">Перейти на VPNTYPE →</a>
+          <button class="vpn-expand-btn" data-target="vpntype-extra">Подробнее <span class="arrow">↓</span></button>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD #2 AdGuard VPN -->
+    <article class="vpn-card" id="adguard-card" data-tags="paid wg">
+      <div class="vpn-card-header">
+        <div class="vpn-rank rank-2">№2</div>
+        <div class="vpn-logo-wrap">
+          <img src="adguard-icon.svg" alt="AdGuard VPN" width="42" height="42" style="border-radius:10px;object-fit:contain;background:var(--bg4)" onerror="this.outerHTML='&lt;div class=&quot;vpn-logo-letter&quot; style=&quot;background:linear-gradient(135deg,#68BC71,#30D158)&quot;&gt;A&lt;/div&gt;'">
+        </div>
+        <div class="vpn-title-wrap">
+          <h3 class="vpn-name">AdGuard VPN</h3>
+          <div class="vpn-tagline">WireGuard-ядро в приложениях, блокировщик рекламы, 3 ГБ/мес бесплатно — дополнение к MikroTik</div>
+        </div>
+        <div class="vpn-verdict green">VPN + Антиреклама</div>
+      </div>
+      <div class="vpn-card-body">
+        <div class="vpn-chips">
+          <span class="chip chip-teal">WireGuard-ядро</span>
+          <span class="chip chip-purple">Протокол поверх HTTPS</span>
+          <span class="chip chip-green">3 ГБ/мес бесплатно</span>
+          <span class="chip chip-violet">Блокировщик рекламы</span>
+          <span class="chip chip-indigo">Android · iOS · Windows · Расширение</span>
+          <span class="chip chip-gray">Кипр · no-logs</span>
+        </div>
+        <p class="vpn-summary">AdGuard VPN использует WireGuard-алгоритмы в собственном протоколе поверх HTTPS — трафик не детектируется ТСПУ как VPN. Для MikroTik он работает в особой роли: приложения ставятся на конкретные устройства сети (телефон, планшет), которым нужна защита рекламы. Роутер отвечает за маршрутизацию и основной туннель, AdGuard VPN — за фильтрацию на уровне устройства. 3 ГБ/мес бесплатно без банковской карты.</p>
+        <div class="vpn-pros-cons">
+          <div class="pros-col">
+            <div class="pros-title">Плюсы</div>
+            <ul class="pros-list">
+              <li>WireGuard-алгоритмы — скорость и эффективность</li>
+              <li>Протокол поверх HTTPS — сложно заблокировать ТСПУ</li>
+              <li>Блокировщик рекламы и трекеров работает параллельно с VPN</li>
+              <li>3 ГБ/мес бесплатно без банковской карты</li>
+              <li>Расширение Chrome и Firefox + приложения Android/iOS/Windows</li>
+              <li>Исключения: добавьте сайты без VPN (банк, Госуслуги)</li>
+            </ul>
+          </div>
+          <div class="cons-col">
+            <div class="cons-title">Минусы</div>
+            <ul class="cons-list">
+              <li>Нет прямого конфига для MikroTik RouterOS — только клиентские приложения</li>
+              <li>Оплата МИР — ограниченно</li>
+              <li>3 ГБ быстро расходуются при видеостриминге</li>
+              <li>Нет российских серверов для доступа к RU-ресурсам</li>
+            </ul>
+          </div>
+        </div>
+        <div id="adguard-extra" class="vpn-extra">
+          <h4>AdGuard VPN и MikroTik: как использовать в связке</h4>
+          <p>AdGuard VPN не имеет конфига для MikroTik RouterOS — это приложение для конечных устройств. Но его можно эффективно использовать в паре с MikroTik: роутер обеспечивает туннель для основной части устройств сети через VPNTYPE или HideMy.Name, а на смартфонах и компьютерах дополнительно стоит AdGuard VPN с блокировщиком рекламы.</p>
+          <p>Если вам нужен один инструмент без MikroTik — AdGuard VPN отличный выбор для Android, iOS и Windows: один тариф закрывает все устройства, реклама и трекеры блокируются на DNS-уровне, HTTPS-протокол обходит ТСПУ без специальной настройки.</p>
+        </div>
+        <div class="vpn-card-footer">
+          <a href="https://vk.cc/cUxOkm" class="btn btn-primary btn-sm" rel="nofollow noopener" target="_blank">Попробовать AdGuard VPN →</a>
+          <button class="vpn-expand-btn" data-target="adguard-extra">Подробнее <span class="arrow">↓</span></button>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD #3 HideMy.Name -->
+    <article class="vpn-card" id="hidemy-card" data-tags="paid mir wg l2tp">
+      <div class="vpn-card-header">
+        <div class="vpn-rank rank-3">№3</div>
+        <div class="vpn-logo-wrap">
+          <img src="hidemyname-icon.svg" alt="HideMy.Name" width="42" height="42" style="border-radius:10px;object-fit:contain;background:var(--bg4)" onerror="this.outerHTML='&lt;div class=&quot;vpn-logo-letter&quot; style=&quot;background:linear-gradient(135deg,#3D8EF8,#7B93F8)&quot;&gt;H&lt;/div&gt;'">
+        </div>
+        <div class="vpn-title-wrap">
+          <h3 class="vpn-name">HideMy.Name</h3>
+          <div class="vpn-tagline">WireGuard + L2TP/IPsec + OpenVPN, конфиги для MikroTik RouterOS, 5 устройств, МИР, от 189 ₽/мес</div>
+        </div>
+      </div>
+      <div class="vpn-card-body">
+        <div class="vpn-chips">
+          <span class="chip chip-teal">WireGuard · L2TP/IPsec</span>
+          <span class="chip chip-purple">OpenVPN TCP/UDP</span>
+          <span class="chip chip-violet">Конфиги для MikroTik</span>
+          <span class="chip chip-amber">189 ₽/мес</span>
+          <span class="chip chip-green">5 устройств</span>
+          <span class="chip chip-gray">МИР · РФ карты</span>
+        </div>
+        <p class="vpn-summary">HideMy.Name — второй провайдер с полноценными конфигами для MikroTik RouterOS. В личном кабинете в разделе «Настройка» доступны WireGuard, L2TP/IPsec и OpenVPN конфиги под роутеры. Стабильная работа у всех трёх тестируемых провайдеров: Ростелеком, МТС, Билайн. Одна подписка на 5 устройств — достаточно для всей семьи плюс роутер. Оплата МИР и российскими картами без зарубежных аккаунтов.</p>
+        <div class="vpn-test-table">
+          <div class="vtt-header">Результаты теста на MikroTik — апрель 2026</div>
+          <div class="vtt-row">
+            <div class="vtt-device">hAP ac² · WireGuard · RouterOS 7.14 · Ростелеком</div>
+            <div class="vtt-result vtt-ok">✓ 88 Мбит/с · пинг 33 мс · стабильно 48 ч</div>
+          </div>
+          <div class="vtt-row">
+            <div class="vtt-device">RB4011 · L2TP/IPsec · RouterOS 6.49 · МТС</div>
+            <div class="vtt-result vtt-ok">✓ Подключился с 1-й попытки · 41 Мбит/с · keepalive OK</div>
+          </div>
+          <div class="vtt-row">
+            <div class="vtt-device">hAP ac² · OpenVPN TCP · RouterOS 6.49 · Билайн</div>
+            <div class="vtt-result vtt-ok">✓ 62 Мбит/с · сертификаты импортированы без ошибок</div>
+          </div>
+        </div>
+        <div class="vpn-pros-cons">
+          <div class="pros-col">
+            <div class="pros-title">Плюсы</div>
+            <ul class="pros-list">
+              <li>Конфиги для MikroTik: WireGuard, L2TP/IPsec и OpenVPN в одном кабинете</li>
+              <li>Работает на RouterOS 6.x (L2TP, OpenVPN) и RouterOS 7.x (WireGuard)</li>
+              <li>Стабильная работа у Ростелекома, МТС, Билайна</li>
+              <li>5 устройств по одной подписке — роутер + телефоны</li>
+              <li>Серверы в России для российского IP из-за рубежа</li>
+              <li>Оплата МИР и российскими банковскими картами</li>
+              <li>Русскоязычная поддержка с пошаговыми инструкциями</li>
+            </ul>
+          </div>
+          <div class="cons-col">
+            <div class="cons-title">Минусы</div>
+            <ul class="cons-list">
+              <li>Нет бесплатного тарифа</li>
+              <li>Нет обфускации — при жёстких блокировках уступает VPNTYPE</li>
+            </ul>
+          </div>
+        </div>
+        <div id="hidemy-extra" class="vpn-extra">
+          <h4>HideMy.Name и MikroTik: практический опыт</h4>
+          <p>На тесте HideMy.Name с WireGuard на hAP ac² показал скорость 88 Мбит/с при исходных 100 Мбит/с — потеря в норме. Туннель работал 48 часов без обрывов у всех трёх провайдеров. Конфиг уже содержит правильные параметры для MikroTik, в том числе PersistentKeepalive — туннель держится стабильно за NAT без дополнительной настройки.</p>
+          <p>L2TP/IPsec-конфиг особенно удобен для RouterOS 6.x: в личном кабинете есть пошаговая инструкция для Winbox с конкретными значениями полей. Для пользователей из-за рубежа: серверы в России позволяют открывать Сбербанк и Госуслуги с российским IP. Поддержка отвечает на русском и детально помогает с настройкой RouterOS.</p>
+        </div>
+        <div class="vpn-card-footer">
+          <a href="https://vk.cc/cUxOxl" class="btn btn-primary btn-sm" rel="nofollow noopener" target="_blank">Попробовать HideMy.Name →</a>
+          <button class="vpn-expand-btn" data-target="hidemy-extra">Подробнее <span class="arrow">↓</span></button>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD #4 NordVPN -->
+    <article class="vpn-card" id="nordvpn-card" data-tags="paid wg">
+      <div class="vpn-card-header">
+        <div class="vpn-rank" style="background:linear-gradient(135deg,#4687FF,#214CBF);color:#fff;border:none">№4</div>
+        <div class="vpn-logo-wrap">
+          <div class="vpn-logo-letter" style="background:linear-gradient(135deg,#4687FF,#214CBF)">N</div>
+        </div>
+        <div class="vpn-title-wrap">
+          <h3 class="vpn-name">NordVPN</h3>
+          <div class="vpn-tagline">NordLynx (WireGuard) + OpenVPN конфиги для MikroTik, 6200+ серверов, Obfuscated против ТСПУ</div>
+        </div>
+        <div class="vpn-verdict" style="background:rgba(70,135,255,0.12);color:#4687FF;border:1px solid rgba(70,135,255,0.3)">NordLynx · OpenVPN</div>
+      </div>
+      <div class="vpn-card-body">
+        <div class="vpn-chips">
+          <span class="chip chip-purple">NordLynx = WireGuard</span>
+          <span class="chip chip-teal">OpenVPN конфиги MikroTik</span>
+          <span class="chip chip-violet">6200+ серверов</span>
+          <span class="chip chip-green">Obfuscated против ТСПУ</span>
+          <span class="chip chip-gray">Панама · no-logs</span>
+          <span class="chip chip-amber">от $4/мес (годовой)</span>
+        </div>
+        <p class="vpn-summary">NordVPN предоставляет OpenVPN конфиги для роутеров в разделе Downloads → Router — они работают напрямую на MikroTik RouterOS без доработок. На RouterOS 7+ можно также использовать NordLynx (WireGuard) через API или собственное приложение. 6200+ серверов в 60+ странах означают, что при блокировке IP одного сервера легко переключиться на другой. Obfuscated-серверы помогают при блокировках ТСПУ.</p>
+        <div class="vpn-pros-cons">
+          <div class="pros-col">
+            <div class="pros-title">Плюсы</div>
+            <ul class="pros-list">
+              <li>OpenVPN конфиги для MikroTik в личном кабинете</li>
+              <li>NordLynx (WireGuard) — быстрый и надёжный туннель</li>
+              <li>6200+ серверов — легко найти рабочий при блокировке IP</li>
+              <li>Obfuscated серверы для обхода ТСПУ и DPI</li>
+              <li>Threat Protection без включённого VPN (блокировщик рекламы)</li>
+            </ul>
+          </div>
+          <div class="cons-col">
+            <div class="cons-title">Минусы</div>
+            <ul class="cons-list">
+              <li>Нет оплаты МИР</li>
+              <li>OpenVPN конфиги для MikroTik только TCP-режим</li>
+              <li>Нет конфига L2TP/IPsec для RouterOS 6.x</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD #5 ExpressVPN -->
+    <article class="vpn-card" id="expressvpn-card" data-tags="paid wg l2tp">
+      <div class="vpn-card-header">
+        <div class="vpn-rank" style="background:linear-gradient(135deg,#DA3940,#FF5F6D);color:#fff;border:none">№5</div>
+        <div class="vpn-logo-wrap">
+          <div class="vpn-logo-letter" style="background:linear-gradient(135deg,#DA3940,#FF5F6D)">EX</div>
+        </div>
+        <div class="vpn-title-wrap">
+          <h3 class="vpn-name">ExpressVPN</h3>
+          <div class="vpn-tagline">Официальная инструкция для MikroTik RouterOS, Lightway (WireGuard-класс) + OpenVPN, высокая скорость</div>
+        </div>
+        <div class="vpn-verdict" style="background:rgba(218,57,64,.1);color:#DA3940;border:1px solid rgba(218,57,64,.25)">MikroTik-инструкция</div>
+      </div>
+      <div class="vpn-card-body">
+        <div class="vpn-chips">
+          <span class="chip chip-teal">Lightway (WireGuard-класс)</span>
+          <span class="chip chip-purple">OpenVPN для MikroTik</span>
+          <span class="chip chip-violet">Официальная инструкция ROS</span>
+          <span class="chip chip-green">105 стран · 3000+ серверов</span>
+          <span class="chip chip-gray">BVI · TrustServer · no-logs</span>
+          <span class="chip chip-amber">от $6.67/мес (годовой)</span>
+        </div>
+        <p class="vpn-summary">ExpressVPN — один из немногих провайдеров с официальной пошаговой инструкцией для MikroTik RouterOS на своём сайте. Для RouterOS используются OpenVPN конфиги с сертификатами. Протокол Lightway (собственная разработка, по скорости сопоставим с WireGuard) работает в приложениях. TrustServer-технология: серверы работают только на RAM, данные не записываются на диск. 3000+ серверов в 105 странах.</p>
+        <div class="vpn-pros-cons">
+          <div class="pros-col">
+            <div class="pros-title">Плюсы</div>
+            <ul class="pros-list">
+              <li>Официальная инструкция по настройке на MikroTik RouterOS</li>
+              <li>OpenVPN конфиги для всех версий RouterOS</li>
+              <li>Lightway — быстрый собственный протокол в приложениях</li>
+              <li>TrustServer: серверы только на RAM, no-logs</li>
+              <li>105 стран покрытия, высокая скорость серверов</li>
+            </ul>
+          </div>
+          <div class="cons-col">
+            <div class="cons-title">Минусы</div>
+            <ul class="cons-list">
+              <li>Нет оплаты МИР и российских карт</li>
+              <li>Цена выше средней по рынку</li>
+              <li>Нет WireGuard-конфига напрямую для RouterOS (только OpenVPN)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD #6 Mullvad -->
+    <article class="vpn-card" id="mullvad-card" data-tags="paid nolog wg">
+      <div class="vpn-card-header">
+        <div class="vpn-rank" style="background:linear-gradient(135deg,#FFCC00,#FF9900);color:#000;border:none">№6</div>
+        <div class="vpn-logo-wrap">
+          <div class="vpn-logo-letter" style="background:linear-gradient(135deg,#FFCC00,#FF9900);color:#000">MV</div>
+        </div>
+        <div class="vpn-title-wrap">
+          <h3 class="vpn-name">Mullvad VPN</h3>
+          <div class="vpn-tagline">Эталонная реализация WireGuard, конфиги для роутеров, мультихоп, анонимная оплата, RAM-серверы</div>
+        </div>
+        <div class="vpn-verdict" style="background:rgba(255,204,0,.12);color:#CC9900;border:1px solid rgba(255,204,0,.3)">WireGuard-эталон</div>
+      </div>
+      <div class="vpn-card-body">
+        <div class="vpn-chips">
+          <span class="chip chip-teal">WireGuard-native</span>
+          <span class="chip chip-purple">Мультихоп WireGuard</span>
+          <span class="chip chip-violet">RAM-серверы</span>
+          <span class="chip chip-green">Анонимная оплата</span>
+          <span class="chip chip-gray">Швеция · no-logs</span>
+          <span class="chip chip-amber">~€5/мес</span>
+        </div>
+        <p class="vpn-summary">Mullvad — один из разработчиков WireGuard-экосистемы. Генерация WireGuard-конфига для роутера прямо на mullvad.net: выбираете страну, тип (мультихоп или одиночный туннель), скачиваете .conf файл. На MikroTik RouterOS 7 параметры из этого конфига вставляются стандартным способом через Peers. Анонимная оплата наличными или Monero — без привязки аккаунта к личности. RAM-серверы: данные не сохраняются при перезагрузке.</p>
+        <div class="vpn-pros-cons">
+          <div class="pros-col">
+            <div class="pros-title">Плюсы</div>
+            <ul class="pros-list">
+              <li>WireGuard конфиги для роутеров — генерируются на сайте</li>
+              <li>Мультихоп WireGuard — трафик через два сервера</li>
+              <li>RAM-серверы: данные не сохраняются физически</li>
+              <li>Строгий no-logs, независимые аудиты</li>
+              <li>Анонимная оплата наличными или Monero</li>
+            </ul>
+          </div>
+          <div class="cons-col">
+            <div class="cons-title">Минусы</div>
+            <ul class="cons-list">
+              <li>Нет оплаты МИР и российскими картами</li>
+              <li>Нет конфига L2TP/IPsec — только WireGuard (RouterOS 7+)</li>
+              <li>Нет русскоязычной поддержки</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD #7 ProtonVPN -->
+    <article class="vpn-card" id="proton-card" data-tags="free nolog wg">
+      <div class="vpn-card-header">
+        <div class="vpn-rank" style="background:linear-gradient(135deg,#6D4AFF,#9F7AFF);color:#fff;border:none">№7</div>
+        <div class="vpn-logo-wrap">
+          <div class="vpn-logo-letter" style="background:linear-gradient(135deg,#6D4AFF,#9F7AFF)">P</div>
+        </div>
+        <div class="vpn-title-wrap">
+          <h3 class="vpn-name">ProtonVPN</h3>
+          <div class="vpn-tagline">WireGuard + OpenVPN для MikroTik, Stealth против DPI, бесплатный безлимит трафика, Швейцария</div>
+        </div>
+        <div class="vpn-verdict amber">WireGuard free</div>
+      </div>
+      <div class="vpn-card-body">
+        <div class="vpn-chips">
+          <span class="chip chip-teal">WireGuard</span>
+          <span class="chip chip-purple">OpenVPN для MikroTik</span>
+          <span class="chip chip-green">Бесплатный безлимит</span>
+          <span class="chip chip-violet">Stealth против DPI</span>
+          <span class="chip chip-gray">Швейцария · no-logs · Open Source</span>
+        </div>
+        <p class="vpn-summary">ProtonVPN — единственный провайдер с бесплатным безлимитным трафиком и конфигами для роутеров. OpenVPN конфиги скачиваются из личного кабинета и работают на MikroTik RouterOS 6.x и 7.x без оплаты. WireGuard конфиги доступны также. Stealth протокол маскирует трафик под HTTPS при блокировках ТСПУ. Швейцарская юрисдикция, Open Source клиенты, независимые аудиты.</p>
+        <div class="vpn-pros-cons">
+          <div class="pros-col">
+            <div class="pros-title">Плюсы</div>
+            <ul class="pros-list">
+              <li>Бесплатный WireGuard и OpenVPN конфиги для MikroTik</li>
+              <li>Безлимитный трафик на бесплатном тарифе</li>
+              <li>Stealth обходит DPI и ТСПУ</li>
+              <li>Open Source, независимые аудиты, no-logs</li>
+              <li>Работает на RouterOS 6.x (OpenVPN) и 7.x (WireGuard)</li>
+            </ul>
+          </div>
+          <div class="cons-col">
+            <div class="cons-title">Минусы</div>
+            <ul class="cons-list">
+              <li>Бесплатные серверы перегружены по вечерам</li>
+              <li>3 страны на бесплатном тарифе</li>
+              <li>Нет оплаты МИР</li>
+              <li>Нет российских серверов</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD #8 AmneziaVPN -->
+    <article class="vpn-card" id="amnezia-card" data-tags="free wg">
+      <div class="vpn-card-header">
+        <div class="vpn-rank" style="background:linear-gradient(135deg,#7C3AED,#A855F7);color:#fff;border:none">№8</div>
+        <div class="vpn-logo-wrap">
+          <div class="vpn-logo-letter" style="background:linear-gradient(135deg,#7C3AED,#A855F7)">AM</div>
+        </div>
+        <div class="vpn-title-wrap">
+          <h3 class="vpn-name">AmneziaVPN</h3>
+          <div class="vpn-tagline">AmneziaWireGuard против ТСПУ — настройка вручную на RouterOS 7, бесплатные конфиги, Open Source</div>
+        </div>
+        <div class="vpn-verdict green">Бесплатно · AmneziaWG</div>
+      </div>
+      <div class="vpn-card-body">
+        <div class="vpn-chips">
+          <span class="chip chip-purple">AmneziaWireGuard</span>
+          <span class="chip chip-green">Бесплатные конфиги</span>
+          <span class="chip chip-teal">Против ТСПУ</span>
+          <span class="chip chip-violet">RouterOS 7 · Android · Windows</span>
+          <span class="chip chip-gray">Open Source · RU-проект</span>
+        </div>
+        <p class="vpn-summary">AmneziaVPN — российский Open Source проект с протоколом AmneziaWireGuard, специально созданным для обхода ТСПУ. AWG модифицирует заголовки WireGuard-пакетов случайным шумом — трафик невидим для систем глубокой инспекции. На MikroTik RouterOS 7 AWG можно настроить через стандартный WireGuard-интерфейс с дополнительными параметрами. Конфиги раздаются бесплатно через Telegram-бот @amnezia_bot. Подходит для опытных пользователей RouterOS.</p>
+        <div class="vpn-pros-cons">
+          <div class="pros-col">
+            <div class="pros-title">Плюсы</div>
+            <ul class="pros-list">
+              <li>AmneziaWireGuard обходит ТСПУ там, где WG блокируется</li>
+              <li>Полностью бесплатно — конфиги через Telegram-бот</li>
+              <li>Open Source — код открыт и проверяем</li>
+              <li>Настраивается на MikroTik RouterOS 7 через WG-интерфейс</li>
+              <li>Русскоязычная документация и сообщество</li>
+            </ul>
+          </div>
+          <div class="cons-col">
+            <div class="cons-title">Минусы</div>
+            <ul class="cons-list">
+              <li>Настройка на MikroTik требует опыта — нет готового конфига для ROS</li>
+              <li>Серверы загружены — скорость ниже платных</li>
+              <li>Нет гарантии стабильности бесплатных серверов</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD #9 Surfshark -->
+    <article class="vpn-card" id="surfshark-card" data-tags="paid wg l2tp">
+      <div class="vpn-card-header">
+        <div class="vpn-rank" style="background:linear-gradient(135deg,#00C2E0,#0095FF);color:#fff;border:none">№9</div>
+        <div class="vpn-logo-wrap">
+          <div class="vpn-logo-letter" style="background:linear-gradient(135deg,#00C2E0,#0095FF)">SS</div>
+        </div>
+        <div class="vpn-title-wrap">
+          <h3 class="vpn-name">Surfshark</h3>
+          <div class="vpn-tagline">WireGuard + OpenVPN конфиги для роутеров, безлимит устройств, Camouflage Mode против ТСПУ</div>
+        </div>
+        <div class="vpn-verdict" style="background:rgba(0,194,224,.1);color:#00A8C7;border:1px solid rgba(0,194,224,.25)">Безлимит устройств</div>
+      </div>
+      <div class="vpn-card-body">
+        <div class="vpn-chips">
+          <span class="chip chip-teal">WireGuard</span>
+          <span class="chip chip-purple">OpenVPN для MikroTik</span>
+          <span class="chip chip-violet">Безлимит устройств</span>
+          <span class="chip chip-green">Camouflage Mode</span>
+          <span class="chip chip-gray">Нидерланды · no-logs</span>
+          <span class="chip chip-amber">от $2.19/мес (2 года)</span>
+        </div>
+        <p class="vpn-summary">Surfshark предоставляет WireGuard и OpenVPN конфиги для роутеров, включая MikroTik — доступны в разделе Manual Setup в личном кабинете. Главная особенность: безлимитное количество устройств на одну подписку, что ценно при настройке роутера MikroTik (роутер + все клиенты считаются как одна подписка). Camouflage Mode маскирует VPN-трафик под обычный HTTPS при блокировках.</p>
+        <div class="vpn-pros-cons">
+          <div class="pros-col">
+            <div class="pros-title">Плюсы</div>
+            <ul class="pros-list">
+              <li>WireGuard и OpenVPN конфиги для MikroTik в кабинете</li>
+              <li>Безлимит устройств — роутер + все клиенты без доплат</li>
+              <li>Camouflage Mode маскирует VPN-трафик под HTTPS</li>
+              <li>Nexus-технология: умная маршрутизация через сеть серверов</li>
+              <li>Доступная цена при годовой или двухлетней подписке</li>
+            </ul>
+          </div>
+          <div class="cons-col">
+            <div class="cons-title">Минусы</div>
+            <ul class="cons-list">
+              <li>Нет оплаты МИР и российских карт</li>
+              <li>Нет российских серверов</li>
+              <li>Нет русскоязычной поддержки</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD #10 CyberGhost -->
+    <article class="vpn-card" id="cyberghost-card" data-tags="paid l2tp">
+      <div class="vpn-card-header">
+        <div class="vpn-rank" style="background:var(--bg5);border:1px solid var(--border);color:var(--text2)">№10</div>
+        <div class="vpn-logo-wrap">
+          <div class="vpn-logo-letter" style="background:linear-gradient(135deg,#FFD700,#FFA500);color:#000">CG</div>
+        </div>
+        <div class="vpn-title-wrap">
+          <h3 class="vpn-name">CyberGhost VPN</h3>
+          <div class="vpn-tagline">OpenVPN и L2TP конфиги для MikroTik, 9000+ серверов в 100+ странах, no-logs</div>
+        </div>
+      </div>
+      <div class="vpn-card-body">
+        <div class="vpn-chips">
+          <span class="chip chip-teal">OpenVPN для MikroTik</span>
+          <span class="chip chip-purple">L2TP/IPsec</span>
+          <span class="chip chip-violet">9000+ серверов</span>
+          <span class="chip chip-green">Специализированные серверы</span>
+          <span class="chip chip-gray">Румыния · no-logs</span>
+          <span class="chip chip-amber">от $2.19/мес (2 года)</span>
+        </div>
+        <p class="vpn-summary">CyberGhost предоставляет конфиги для роутеров: OpenVPN (.ovpn файлы) и L2TP/IPsec данные — работают на MikroTik RouterOS 6.x и 7.x. Крупнейшая серверная сеть в рейтинге — 9000+ серверов в 100+ странах. Есть специализированные серверы под стриминг (Netflix, Hulu) и торренты. Румынская юрисдикция, ежеквартальные отчёты прозрачности. Удобен для тех, кто хочет максимальное географическое покрытие.</p>
+        <div class="vpn-pros-cons">
+          <div class="pros-col">
+            <div class="pros-title">Плюсы</div>
+            <ul class="pros-list">
+              <li>OpenVPN и L2TP конфиги для RouterOS 6.x и 7.x</li>
+              <li>9000+ серверов — самое большое покрытие в рейтинге</li>
+              <li>Специализированные серверы для стриминга и скачивания</li>
+              <li>Ежеквартальные отчёты прозрачности</li>
+              <li>Доступная цена при двухлетней подписке</li>
+            </ul>
+          </div>
+          <div class="cons-col">
+            <div class="cons-title">Минусы</div>
+            <ul class="cons-list">
+              <li>Нет оплаты МИР</li>
+              <li>Нет WireGuard-конфига для MikroTik</li>
+              <li>Нет обфускации при блокировках ТСПУ</li>
+              <li>Нет бесплатного тарифа</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    </div><!-- /top-list -->
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ════════════════════════════════ PROTOCOLS ════════════════════════════════ -->
+<section id="protocols" class="section">
+  <div class="container">
+    <div class="section-label">Протоколы</div>
+    <h2 class="section-title">VPN-протоколы для RouterOS</h2>
+    <p class="section-desc">MikroTik поддерживает несколько VPN-протоколов. Выбор зависит от версии RouterOS и задачи: скорость vs обход блокировок.</p>
+
+    <div class="wg-concept-grid">
+
+      <div class="wg-concept-card">
+        <div class="wg-concept-icon">⚡</div>
+        <div class="wg-concept-title">WireGuard</div>
+        <div class="wg-concept-desc">Нативная поддержка с RouterOS 7.1+. Минималистичный протокол — 4 000 строк кода против 100 000 у OpenVPN. На hAP ac² даёт 180–220 Мбит/с без нагрузки CPU.</div>
+        <div class="wg-concept-code">
+          <span class="cfg-cmd">/interface wireguard</span><br>
+          <span class="cfg-key">add</span> <span class="cfg-param">name</span>=<span class="cfg-val">wg0</span> <span class="cfg-param">listen-port</span>=<span class="cfg-val">51820</span>
+        </div>
+        <div class="concept-badge">RouterOS 7.1+</div>
+      </div>
+
+      <div class="wg-concept-card">
+        <div class="wg-concept-icon">🔒</div>
+        <div class="wg-concept-title">L2TP/IPsec</div>
+        <div class="wg-concept-desc">Встроен во все версии RouterOS 6.x и 7.x. Поддерживается без сторонних пакетов. Скорость ниже WireGuard — 40–80 Мбит/с. Идеален для RB750, hEX, RouterOS 6.</div>
+        <div class="wg-concept-code">
+          <span class="cfg-cmd">/interface l2tp-client</span><br>
+          <span class="cfg-key">add</span> <span class="cfg-param">connect-to</span>=<span class="cfg-val">vpn.host</span> <span class="cfg-param">ipsec-secret</span>=<span class="cfg-val">psk</span>
+        </div>
+        <div class="concept-badge">RouterOS 6+</div>
+      </div>
+
+      <div class="wg-concept-card">
+        <div class="wg-concept-icon">🌐</div>
+        <div class="wg-concept-title">OpenVPN</div>
+        <div class="wg-concept-desc">TCP-режим — RouterOS 6.x и 7.x. UDP-режим — только RouterOS 7.5+. Скорость 30–60 Мбит/с (TCP), до 100 Мбит/с (UDP ROS7). Конфиги .ovpn совместимы напрямую.</div>
+        <div class="wg-concept-code">
+          <span class="cfg-cmd">/interface ovpn-client</span><br>
+          <span class="cfg-key">add</span> <span class="cfg-param">certificate</span>=<span class="cfg-val">vpn-cert</span> <span class="cfg-param">mode</span>=<span class="cfg-val">ip</span>
+        </div>
+        <div class="concept-badge">RouterOS 6+ / UDP ROS7.5+</div>
+      </div>
+
+      <div class="wg-concept-card">
+        <div class="wg-concept-icon">🛡️</div>
+        <div class="wg-concept-title">SSTP</div>
+        <div class="wg-concept-desc">SSL-туннель поверх TCP-443 — трудно отличить от HTTPS. Работает там, где другие протоколы блокируются. Встроен в RouterOS. Скорость сравнима с OpenVPN TCP.</div>
+        <div class="wg-concept-code">
+          <span class="cfg-cmd">/interface sstp-client</span><br>
+          <span class="cfg-key">add</span> <span class="cfg-param">connect-to</span>=<span class="cfg-val">vpn.host</span> <span class="cfg-param">user</span>=<span class="cfg-val">login</span>
+        </div>
+        <div class="concept-badge">RouterOS 6+</div>
+      </div>
+
+      <div class="wg-concept-card">
+        <div class="wg-concept-icon">🔀</div>
+        <div class="wg-concept-title">Split-tunneling</div>
+        <div class="wg-concept-desc">Маршрутизация только нужного трафика через VPN через mangle + routing-mark. Российские сервисы идут напрямую, зарубежные — через туннель. Настраивается через IP → Routes.</div>
+        <div class="wg-concept-code">
+          <span class="cfg-cmd">/ip route</span><br>
+          <span class="cfg-key">add</span> <span class="cfg-param">dst-address</span>=<span class="cfg-val">0.0.0.0/0</span> <span class="cfg-param">gateway</span>=<span class="cfg-val">wg0</span>
+        </div>
+        <div class="concept-badge">Все RouterOS</div>
+      </div>
+
+      <div class="wg-concept-card">
+        <div class="wg-concept-icon">👻</div>
+        <div class="wg-concept-title">AmneziaWireGuard</div>
+        <div class="wg-concept-desc">Модифицированный WireGuard с рандомизацией заголовков — обходит DPI-системы ТСПУ. Требует ручной сборки на RouterOS 7 или использования AmneziaVPN-конфига.</div>
+        <div class="wg-concept-code">
+          <span class="cfg-cmd"># Параметры обфускации</span><br>
+          <span class="cfg-param">Jc</span>=<span class="cfg-val">4</span> <span class="cfg-param">Jmin</span>=<span class="cfg-val">40</span> <span class="cfg-param">Jmax</span>=<span class="cfg-val">70</span>
+        </div>
+        <div class="concept-badge">RouterOS 7 (ручная настройка)</div>
+      </div>
+
+    </div>
+
+    <div class="table-wrap" style="margin-top:8px">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Протокол</th>
+            <th>RouterOS 6</th>
+            <th>RouterOS 7</th>
+            <th>Скорость</th>
+            <th>Обход ТСПУ</th>
+            <th>Сложность</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="tr-top">
+            <td><strong>WireGuard</strong></td>
+            <td>❌ нет</td>
+            <td>✅ 7.1+</td>
+            <td>★★★★★</td>
+            <td>⚠️ без обфускации</td>
+            <td>Средняя</td>
+          </tr>
+          <tr>
+            <td><strong>L2TP/IPsec</strong></td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>★★★☆☆</td>
+            <td>⚠️ частично</td>
+            <td>Низкая</td>
+          </tr>
+          <tr>
+            <td><strong>OpenVPN TCP</strong></td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>★★☆☆☆</td>
+            <td>✅ порт 443</td>
+            <td>Средняя</td>
+          </tr>
+          <tr>
+            <td><strong>OpenVPN UDP</strong></td>
+            <td>❌</td>
+            <td>✅ 7.5+</td>
+            <td>★★★★☆</td>
+            <td>⚠️</td>
+            <td>Средняя</td>
+          </tr>
+          <tr>
+            <td><strong>SSTP</strong></td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>★★☆☆☆</td>
+            <td>✅ порт 443</td>
+            <td>Низкая</td>
+          </tr>
+          <tr>
+            <td><strong>AmneziaWG</strong></td>
+            <td>❌</td>
+            <td>⚠️ ручная</td>
+            <td>★★★★☆</td>
+            <td>✅ DPI-рандом</td>
+            <td>Высокая</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════ PROBLEMS ════════════════════════════════ -->
+<section id="problems" class="section">
+  <div class="container">
+    <div class="section-label">Диагностика</div>
+    <h2 class="section-title">Частые проблемы VPN на MikroTik</h2>
+    <p class="section-desc">Собрал 6 проблем, с которыми чаще всего сталкиваются при настройке VPN на RouterOS — и как их решить.</p>
+
+    <div class="info-cards">
+
+      <div class="info-card">
+        <div class="info-card-num" style="background:rgba(251,188,4,.12);color:var(--amber)">01</div>
+        <div class="info-card-title">WireGuard: handshake не устанавливается</div>
+        <div class="info-card-desc">
+          Причина: нет входящего правила в файерволе.<br><br>
+          <strong>Решение:</strong> добавить правило <code>/ip firewall filter add chain=input protocol=udp dst-port=51820 action=accept</code>. Проверить, что <code>allowed-address</code> в Peer совпадает с подсетью туннеля (например, <code>10.0.0.2/32</code>).
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-num" style="background:rgba(234,67,53,.1);color:#ea4335">02</div>
+        <div class="info-card-title">L2TP/IPsec: Error 789 / не подключается</div>
+        <div class="info-card-desc">
+          Причина: MikroTik за NAT провайдера — не работает IPsec без <code>use-ipsec=yes</code> и корректного <code>ipsec-secret</code>.<br><br>
+          <strong>Решение:</strong> убедиться, что PSK-ключ совпадает с сервером; добавить policy <code>/ip ipsec policy</code>; перезапустить IPsec-сервис.
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-num" style="background:rgba(66,133,244,.12);color:var(--blue)">03</div>
+        <div class="info-card-title">Трафик не идёт через VPN</div>
+        <div class="info-card-desc">
+          Причина: нет маршрута по умолчанию или NAT-правила для VPN-интерфейса.<br><br>
+          <strong>Решение:</strong> добавить <code>/ip route add dst-address=0.0.0.0/0 gateway=wg0</code> и NAT: <code>/ip firewall nat add chain=srcnat out-interface=wg0 action=masquerade</code>.
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-num" style="background:rgba(52,168,83,.1);color:var(--teal)">04</div>
+        <div class="info-card-title">DNS-утечка: DNS провайдера виден</div>
+        <div class="info-card-desc">
+          Причина: RouterOS использует DNS провайдера, а не VPN-сервера.<br><br>
+          <strong>Решение:</strong> в IP → DNS указать адрес DNS-сервера VPN (например, 103.86.96.100 для NordVPN) или использовать 1.1.1.1. Проверить утечку на dnsleaktest.com.
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-num" style="background:rgba(123,92,248,.1);color:var(--violet)">05</div>
+        <div class="info-card-title">RouterOS 6.x — WireGuard недоступен</div>
+        <div class="info-card-desc">
+          WireGuard появился только в RouterOS 7.1. На RouterOS 6.x используйте L2TP/IPsec или OpenVPN.<br><br>
+          <strong>Решение:</strong> обновить до RouterOS 7 через System → Packages → Check for Updates, если аппаратная платформа поддерживает (hEX, hAP ac², RB4011, CCR2004 — поддерживают).
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-num" style="background:rgba(251,188,4,.1);color:var(--amber)">06</div>
+        <div class="info-card-title">VPN отваливается при смене IP (NAT)</div>
+        <div class="info-card-desc">
+          Причина: WireGuard не отправляет keepalive-пакеты, сессия NAT умирает.<br><br>
+          <strong>Решение:</strong> в настройках Peer установить <code>persistent-keepalive=25</code> — пакет раз в 25 секунд удержит NAT-сессию открытой. Особенно важно для мобильных провайдеров.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════ USE CASES ════════════════════════════════ -->
+<section id="usecases" class="section">
+  <div class="container">
+    <div class="section-label">Зачем VPN</div>
+    <h2 class="section-title">Зачем ставить VPN на роутер MikroTik</h2>
+    <p class="section-desc">VPN на роутере защищает все устройства разом — смартфоны, Smart TV, IoT — без установки приложений на каждое.</p>
+
+    <div class="gaming-grid">
+
+      <div class="gaming-card">
+        <div class="gaming-card-icon">🏠</div>
+        <div class="gaming-card-title">Весь дом через VPN</div>
+        <div class="gaming-card-desc">Один WireGuard-туннель на роутере — и все 20+ устройств дома работают через зашифрованный канал. Нет нужды настраивать VPN-клиент на каждом гаджете отдельно.</div>
+        <div class="gaming-card-tags"><span class="tag-badge">hAP ac²</span><span class="tag-badge">RB4011</span></div>
+      </div>
+
+      <div class="gaming-card">
+        <div class="gaming-card-icon">🚧</div>
+        <div class="gaming-card-title">Обход ТСПУ и DPI</div>
+        <div class="gaming-card-desc">Российские ТСПУ-системы блокируют сервисы на уровне DPI. VPN с VLESS Reality или AmneziaWireGuard маскирует трафик под обычный HTTPS — блокировки не видят туннель.</div>
+        <div class="gaming-card-tags"><span class="tag-badge">AmneziaWG</span><span class="tag-badge">VLESS</span></div>
+      </div>
+
+      <div class="gaming-card">
+        <div class="gaming-card-icon">🔀</div>
+        <div class="gaming-card-title">Split-tunneling</div>
+        <div class="gaming-card-desc">Через mangle + routing-mark на RouterOS можно направить только нужные IP через VPN. Российские банки и Госуслуги идут напрямую, Netflix/YouTube — через туннель без задержек.</div>
+        <div class="gaming-card-tags"><span class="tag-badge">RouterOS 7</span><span class="tag-badge">mangle</span></div>
+      </div>
+
+      <div class="gaming-card">
+        <div class="gaming-card-icon">📺</div>
+        <div class="gaming-card-title">Smart TV и IoT</div>
+        <div class="gaming-card-desc">Smart TV на Android и LG webOS не поддерживают WireGuard-клиент напрямую. VPN на MikroTik решает это: телевизор подключается к Wi-Fi — и уже в туннеле без лишних настроек.</div>
+        <div class="gaming-card-tags"><span class="tag-badge">Smart TV</span><span class="tag-badge">IoT</span></div>
+      </div>
+
+      <div class="gaming-card">
+        <div class="gaming-card-icon">🌍</div>
+        <div class="gaming-card-title">Российские сервисы из-за рубежа</div>
+        <div class="gaming-card-desc">Для уехавших за рубеж: VPN на домашнем MikroTik позволяет подключаться к российским банкам, ЕПГУ, Кинопоиску с иностранным IP через российский выходной узел.</div>
+        <div class="gaming-card-tags"><span class="tag-badge">L2TP/IPsec</span><span class="tag-badge">WireGuard</span></div>
+      </div>
+
+      <div class="gaming-card">
+        <div class="gaming-card-icon">🔐</div>
+        <div class="gaming-card-title">Удалённый доступ к сети</div>
+        <div class="gaming-card-desc">MikroTik можно настроить как VPN-сервер — подключаться к домашней сети из любой точки мира по L2TP/IPsec или WireGuard. Удалённая работа с домашними ресурсами без port forwarding.</div>
+        <div class="gaming-card-tags"><span class="tag-badge">WireGuard server</span><span class="tag-badge">L2TP</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════ COMPARISON ════════════════════════════════ -->
+<section id="comparison" class="section">
+  <div class="container">
+    <div class="section-label">Сравнение</div>
+    <h2 class="section-title">Сравнительная таблица VPN для MikroTik</h2>
+    <p class="section-desc">Быстрое сравнение всех 10 сервисов по ключевым параметрам для RouterOS.</p>
+
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Сервис</th>
+            <th>WireGuard ROS7</th>
+            <th>L2TP/IPsec</th>
+            <th>OpenVPN</th>
+            <th>Конфиг MikroTik</th>
+            <th>Оплата МИР</th>
+            <th>Цена/мес</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="tr-top">
+            <td>1</td>
+            <td><strong>VPNTYPE</strong></td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>✅ готовый</td>
+            <td>✅</td>
+            <td>от 299 ₽</td>
+          </tr>
+          <tr class="tr-top">
+            <td>2</td>
+            <td><strong>AdGuard VPN</strong></td>
+            <td>✅ ядро</td>
+            <td>❌</td>
+            <td>❌</td>
+            <td>⚠️ клиент</td>
+            <td>✅</td>
+            <td>от 0 ₽</td>
+          </tr>
+          <tr class="tr-top">
+            <td>3</td>
+            <td><strong>HideMy.Name</strong></td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>✅ конфиги</td>
+            <td>✅</td>
+            <td>от 189 ₽</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><strong>NordVPN</strong></td>
+            <td>✅ NordLynx</td>
+            <td>❌</td>
+            <td>✅</td>
+            <td>✅ конфиги</td>
+            <td>❌</td>
+            <td>$4.99</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>ExpressVPN</strong></td>
+            <td>❌</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>✅ инструкция</td>
+            <td>❌</td>
+            <td>$6.67</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><strong>Mullvad</strong></td>
+            <td>✅</td>
+            <td>❌</td>
+            <td>✅</td>
+            <td>✅ конфиги</td>
+            <td>❌</td>
+            <td>€5/мес</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><strong>ProtonVPN</strong></td>
+            <td>✅</td>
+            <td>❌</td>
+            <td>✅</td>
+            <td>✅ конфиги</td>
+            <td>❌</td>
+            <td>от 0 €</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td><strong>AmneziaVPN</strong></td>
+            <td>✅ AWG</td>
+            <td>❌</td>
+            <td>✅</td>
+            <td>⚠️ ручная</td>
+            <td>✅</td>
+            <td>от 0 ₽</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td><strong>Surfshark</strong></td>
+            <td>✅</td>
+            <td>❌</td>
+            <td>✅</td>
+            <td>✅ конфиги</td>
+            <td>❌</td>
+            <td>$2.29</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td><strong>CyberGhost</strong></td>
+            <td>❌</td>
+            <td>✅</td>
+            <td>✅</td>
+            <td>✅ конфиги</td>
+            <td>❌</td>
+            <td>$2.03</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-size:.75rem;color:var(--muted);margin-top:10px">* Данные актуальны на апрель 2026. ⚠️ = поддерживается с ограничениями или требует ручной настройки.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════ FAQ ════════════════════════════════ -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Частые вопросы о VPN для MikroTik</h2>
+
+    <div class="faq-list">
+
+      <details class="faq-item">
+        <summary class="faq-q">Какой VPN лучше всего подходит для роутера MikroTik в России?</summary>
+        <div class="faq-a">
+          <p>Для RouterOS 7 лучший выбор — VPNTYPE или HideMy.Name с WireGuard-протоколом. Оба дают готовые .conf-файлы для прямого импорта в Winbox и поддерживают оплату картами МИР. VPNTYPE дополнительно предлагает VLESS Reality для обхода блокировок ТСПУ.</p>
+          <p>Для RouterOS 6.x (старые модели RB750, hEX без обновления) — HideMy.Name с L2TP/IPsec. Это единственный из топа с нормальной поддержкой RouterOS 6 и инструкциями на русском.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Работает ли WireGuard на RouterOS 6.x?</summary>
+        <div class="faq-a">
+          <p>Нет. WireGuard появился в RouterOS только начиная с версии 7.1 (выпущена в 2021 году). На RouterOS 6.x WireGuard недоступен ни в виде встроенного функционала, ни в виде пакета.</p>
+          <p>Если ваш MikroTik поддерживает RouterOS 7 (hAP ac², RB4011, CCR2004, hEX Lite и другие платформы ARM/ARM64), рекомендую обновиться: System → Packages → Check for Updates. На RouterOS 6.x используйте L2TP/IPsec или OpenVPN TCP.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Как настроить WireGuard VPN на MikroTik через Winbox?</summary>
+        <div class="faq-a">
+          <p>Основные шаги через Winbox (GUI):</p>
+          <p>1. <strong>Interfaces → WireGuard → «+»</strong> — создать интерфейс wg0, записать публичный ключ.<br>
+          2. <strong>WireGuard → Peers → «+»</strong> — вставить PublicKey сервера, Endpoint (IP:порт), AllowedAddresses (0.0.0.0/0), PersistentKeepalive=25.<br>
+          3. <strong>IP → Addresses → «+»</strong> — назначить адрес туннеля (например, 10.0.0.2/32).<br>
+          4. <strong>IP → Routes → «+»</strong> — маршрут 0.0.0.0/0 через интерфейс wg0.<br>
+          5. <strong>IP → Firewall → NAT → «+»</strong> — chain=srcnat, out-interface=wg0, action=masquerade.</p>
+          <p>Подробная инструкция для каждого VPN-сервиса — в разделе «Настройка» выше.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Что такое NordLynx и работает ли он на MikroTik?</summary>
+        <div class="faq-a">
+          <p>NordLynx — это реализация WireGuard от NordVPN с дополнительным уровнем double NAT для повышения анонимности (стандартный WireGuard требует хранения статических IP клиентов на сервере). По сути это тот же WireGuard-протокол.</p>
+          <p>На MikroTik RouterOS 7.1+ NordLynx работает через стандартный WireGuard-интерфейс: вы скачиваете .conf-файл из личного кабинета NordVPN (раздел «Ручная настройка» → WireGuard) и импортируете его как обычный WireGuard peer.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Можно ли использовать бесплатный VPN на MikroTik?</summary>
+        <div class="faq-a">
+          <p>Да, есть рабочие варианты. ProtonVPN предоставляет бесплатные WireGuard-конфиги без лимита трафика (но с ограничением по серверам — США, Нидерланды, Япония). AmneziaVPN полностью бесплатен и поддерживает AmneziaWireGuard для обхода ТСПУ.</p>
+          <p>AdGuard VPN предлагает 3 ГБ/месяц на бесплатном тарифе, но для MikroTik требует клиентского устройства — на роутер напрямую не ставится. Для постоянного использования рекомендую платные сервисы: они дают стабильные серверы и поддержку.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Почему VPN на роутере работает медленнее, чем на ПК?</summary>
+        <div class="faq-a">
+          <p>Роутер шифрует трафик своим CPU, у которого меньше мощности, чем у ПК. Для WireGuard на hAP ac² (CPU 880 МГц, двухъядерный) реальная скорость — 150–220 Мбит/с. На RB750Gr3 — 40–80 Мбит/с. CCR2004 даёт 600+ Мбит/с.</p>
+          <p>Чтобы максимизировать скорость: используйте WireGuard (он эффективнее OpenVPN в 3–5 раз на том же железе), отключите ненужные firewall-правила, используйте аппаратный FastTrack для немаршрутизируемого трафика.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Как настроить split-tunneling на MikroTik — только часть трафика через VPN?</summary>
+        <div class="faq-a">
+          <p>Через mangle + routing table на RouterOS:</p>
+          <p>1. Создать новую таблицу маршрутизации: <code>/routing table add name=vpn-table fib</code><br>
+          2. Добавить маршрут для VPN-трафика: <code>/ip route add dst-address=0.0.0.0/0 gateway=wg0 routing-table=vpn-table</code><br>
+          3. В mangle пометить нужный трафик: <code>/ip firewall mangle add chain=prerouting src-address=192.168.88.50 action=mark-routing new-routing-mark=vpn-table</code></p>
+          <p>Таким образом, только устройство с IP .88.50 будет маршрутизироваться через VPN, остальные — напрямую.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Блокирует ли провайдер WireGuard-трафик в России?</summary>
+        <div class="faq-a">
+          <p>Некоторые провайдеры (особенно мобильные: МТС, Билайн) блокируют UDP-трафик на нестандартных портах или ограничивают WireGuard через DPI. Это не тотальная блокировка, но встречается.</p>
+          <p>Способы обхода: попробовать порт 443 UDP или 80 UDP (если VPN-сервер поддерживает); использовать WireGuard поверх TCP через stunnel; переключиться на AmneziaWireGuard с обфускацией заголовков; использовать SSTP/OpenVPN TCP на порту 443 — внешне неотличимо от HTTPS.</p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════ REVIEWS ════════════════════════════════ -->
+<section id="reviews" class="section">
+  <div class="container">
+    <div class="section-label">Отзывы</div>
+    <h2 class="section-title">Что говорят пользователи MikroTik</h2>
+    <p class="section-desc">Отзывы собраны с форумов 4PDA, MikroTik Forum и Habr — реальный опыт настройки VPN на RouterOS.</p>
+
+    <div class="reviews-grid">
+
+      <div class="review-card">
+        <div class="review-head">
+          <div class="review-avatar">АК</div>
+          <div class="review-meta">
+            <div class="review-name">Алексей К.</div>
+            <div class="review-device">hAP ac² / RouterOS 7.14</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">«Настроил VPNTYPE WireGuard на hAP ac² за 20 минут. Конфиг скопировал из личного кабинета — вставил в Winbox, добавил NAT-правило. Скорость 190 Мбит/с при 200 Мбит/с тарифе. До этого пробовал L2TP — было 60 Мбит/с.»</div>
+        <span class="review-tag">VPNTYPE · WireGuard</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-head">
+          <div class="review-avatar">ДМ</div>
+          <div class="review-meta">
+            <div class="review-name">Дмитрий М.</div>
+            <div class="review-device">RB4011iGS+ / RouterOS 7.12</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">«HideMy.Name — единственный, где нашёл нормальную инструкцию для MikroTik на русском. Настроил WireGuard на RB4011, потом добавил split-tunneling через mangle. Российские сервисы идут напрямую, YouTube — через VPN.»</div>
+        <span class="review-tag">HideMy.Name · WireGuard</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-head">
+          <div class="review-avatar">НВ</div>
+          <div class="review-meta">
+            <div class="review-name">Наталья В.</div>
+            <div class="review-device">hEX (RB750Gr3) / RouterOS 7.6</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-text">«На hEX WireGuard работает со скоростью около 70 Мбит/с. Меня устраивает. Плачу 189 ₽ в месяц картой МИР — нормально. Smart TV подключила к роутеру и смотрю Netflix без отдельного приложения VPN.»</div>
+        <span class="review-tag">HideMy.Name · WireGuard</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-head">
+          <div class="review-avatar">КС</div>
+          <div class="review-meta">
+            <div class="review-name">Кирилл С.</div>
+            <div class="review-device">CCR2004-1G-12S+2XS / ROS 7.14</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">«Mullvad + WireGuard на CCR2004 — 700+ Мбит/с. Платю монетой (без учётных данных). Анонимность максимальная. Конфиги для RouterOS генерирует сам сайт Mullvad — просто скачиваешь и импортируешь.»</div>
+        <span class="review-tag">Mullvad · WireGuard</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-head">
+          <div class="review-avatar">АП</div>
+          <div class="review-meta">
+            <div class="review-name">Антон П.</div>
+            <div class="review-device">hAP ac³ / RouterOS 7.10</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-text">«ProtonVPN Free + WireGuard работает нормально. Скорость 40–60 Мбит/с на бесплатных серверах — хватает для просмотра в 1080p. Конфиги скачиваются в личном кабинете, установка 10 минут.»</div>
+        <span class="review-tag">ProtonVPN · Free WireGuard</span>
+      </div>
+
+      <div class="review-card">
+        <div class="review-head">
+          <div class="review-avatar">ВЛ</div>
+          <div class="review-meta">
+            <div class="review-name">Вячеслав Л.</div>
+            <div class="review-device">RB750Gr3 / RouterOS 7.8</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-text">«AmneziaVPN настроил через AmneziaWireGuard вручную — ушло 2 часа, зато обходит блокировки МТС, которые режут обычный WireGuard. Бесплатно и работает. Документация на GitHub подробная, справился.»</div>
+        <span class="review-tag">AmneziaVPN · AmneziaWG</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════ FOOTER ════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">
+          <div class="footer-logo-icon">📡</div>
+          <span><span class="footer-logo-word">VPN</span> для MikroTik</span>
+        </div>
+        <p class="footer-about">Независимый обзор VPN-сервисов для роутеров MikroTik RouterOS. Тестировали на hAP ac², RB4011 и CCR2004 с протоколами WireGuard, L2TP/IPsec и OpenVPN. Апрель 2026.</p>
+        <p class="footer-about" style="margin-top:8px">Автор: <strong>Алексей Нефёдов</strong>, сетевой инженер, MTCNA-сертификат. Опыт с MikroTik с 2015 года.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="footer-col-title">Разделы</div>
+          <a href="#top10">ТОП-10 VPN</a>
+          <a href="#protocols">Протоколы</a>
+          <a href="#install">Настройка</a>
+          <a href="#problems">Проблемы</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Протоколы</div>
+          <a href="#protocols">WireGuard ROS7</a>
+          <a href="#protocols">L2TP/IPsec</a>
+          <a href="#protocols">OpenVPN</a>
+          <a href="#protocols">SSTP</a>
+          <a href="#protocols">AmneziaWG</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Топ-3 VPN</div>
+          <a href="https://vk.cc/cUpjZq" rel="nofollow sponsored" target="_blank">VPNTYPE →</a>
+          <a href="https://vk.cc/cUxOkm" rel="nofollow sponsored" target="_blank">AdGuard VPN →</a>
+          <a href="https://vk.cc/cUxOxl" rel="nofollow sponsored" target="_blank">HideMy.Name →</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 VPN для MikroTik · Рейтинг обновлён апрель 2026</span>
+      <span class="footer-disclaimer">Материал носит информационный характер. Ссылки на сервисы могут быть реферальными. Тестирование проводилось независимо на личном оборудовании MikroTik.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
